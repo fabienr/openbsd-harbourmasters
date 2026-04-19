@@ -1,10 +1,8 @@
 COMMENT =	game PC port of The Legend of Zelda: Ocarina of Time
 
-V =		9.1.2pl20260320
-H =		5c8ff765543b80cbdf39cae9b5c0d062a7abb367
-DISTNAME =	Shipwright-${H}
+V =		9.2.3
 PKGNAME =	shipwright-${V}
-DIST_TUPLE =	github HarbourMasters Shipwright ${H} .
+DIST_TUPLE =	github HarbourMasters Shipwright ${V} .
 
 # install location
 INSTALL_PREFIX=	share/shipwright
@@ -17,8 +15,8 @@ MAINTAINER =	xxx
 
 # make versions
 DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
-GAMECTRLDB_ID=	4a8d0f2b3966bda5bcfa8e96a636c4b1fae62090
-LIBULTRASHIP_ID=61bf1fbe9fceb032eba3c3cf61f93ca4065fa78a
+GAMECTRLDB_ID=	c6062ec4b92254aced84843d94d379410774d907
+LIBULTRASHIP_ID=fdcaf6336776d24a6408d016b0a52243f108f250
 OTREXPORTER_ID=	32e088e28c8cdd055d4bb8f3f219d33ad37963f3
 ZAPDTR_ID=	ee3397a365c5f350a60538c88f0643f155944836
 # libultraship
@@ -150,7 +148,7 @@ do-install:
 _TMP=		/tmp/shipwright
 _SHIPWRIGHT_API=https://api.github.com/repos/HarbourMasters/Shipwright/contents/
 _GAMECTRLDB_API=https://api.github.com/repos/mdqinc/SDL_GameControllerDB/commits
-_SHIPWRIGHT_RAW=https://raw.githubusercontent.com/HarbourMasters/Shipwright/${H}
+_SHIPWRIGHT_RAW=https://raw.githubusercontent.com/HarbourMasters/Shipwright/${V}
 _ULTRASHIP_RAW=	https://raw.githubusercontent.com/Kenix3/libultraship/
 
 versions:
