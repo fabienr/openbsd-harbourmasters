@@ -20,7 +20,7 @@ ${LOCALBASE}/share/ghostship/torch o2r \
 For a better UI experience you may use a texture pack:
 https://evilgames.eu/texture-packs.htm
 
-Pre-made .o2r are directly compatible with shipwrightsoh and are built from:
+Pre-made .o2r are directly compatible with ghostship and are built from:
 https://github.com/GhostlyDark/SM64-Reloaded-GS
 
 For example, to use HD pack (alternatively, can also use GitHub release assets):
