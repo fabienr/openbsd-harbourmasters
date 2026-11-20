@@ -1,0 +1,21 @@
+Index: tools/Torch/src/factories/sm64/GeoLayoutFactory.cpp
+--- tools/Torch/src/factories/sm64/GeoLayoutFactory.cpp.orig
++++ tools/Torch/src/factories/sm64/GeoLayoutFactory.cpp
+@@ -328,7 +328,7 @@
+         auto opcode = static_cast<GeoOpcode>(cmd[0x00]);
+         auto skip = false;
+ 
+-        SPDLOG_INFO("Processing Command {}", opcode);
++        SPDLOG_INFO("Processing Command {}", fmt::streamed(opcode));
+ 
+         std::vector<GeoArgument> arguments;
+ 
+@@ -703,7 +703,7 @@
+                 break;
+             }
+             default: {
+-                SPDLOG_ERROR("Unknown geo command '{}'", opcode);
++                SPDLOG_ERROR("Unknown geo command '{}'", fmt::streamed(opcode));
+                 throw std::runtime_error("Unknown geo command " + std::to_string(static_cast<uint8_t>(opcode)));
+             }
+         }

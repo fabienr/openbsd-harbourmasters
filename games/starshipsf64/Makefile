@@ -22,7 +22,6 @@ STB_ID=		0bc88af4de5fb022db643c2d8e549a0927749354
 THREADPOOL_ID=	v4.1.0
 # Torch
 LIBGFXD_ID=	96fd3b849f38b3a7c7b7f3ff03c5921d328e6cdf
-SPDLOG_ID=	7e635fca68d014934b4af8a1cf874f63989352b7
 TINYXML2_ID=	10.0.0
 YAMLCPP_ID=	2f86d13775d119edbb69af52e5f566fd65c6953b
 
@@ -51,9 +50,7 @@ DIST_TUPLE+=	github bshoshany thread-pool ${THREADPOOL_ID} dist/ThreadPool
 
 # tools/Torch extra depends as standalone binary:
 # libgfxd, display list decompiler library, MIT
-# spdlog, fast C++ logging library, MIT
 DIST_TUPLE+=	github glankk libgfxd ${LIBGFXD_ID} dist/libgfxd
-DIST_TUPLE+=	github gabime spdlog ${SPDLOG_ID} dist/spdlog
 
 # tools/Torch common depends:
 # yaml-cpp, YAML parser and emitter in C++, MIT
@@ -109,7 +106,6 @@ CONFIGURE_ARGS+=\
 # Torch
 CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_LIBGFXD=${WRKSRC}/dist/libgfxd \
-	-DFETCHCONTENT_SOURCE_DIR_SPDLOG=${WRKSRC}/dist/spdlog \
 	-DFETCHCONTENT_SOURCE_DIR_YAML-CPP=${WRKSRC}/dist/yaml-cpp \
 	-DFETCHCONTENT_SOURCE_DIR_TINYXML2=${WRKSRC}/dist/tinyxml2
 
@@ -219,9 +215,6 @@ versions:
 	ftp -VMo ${_TMP}/CMakeLists.torch $${_TORCH_RAW} ;		\
 	printf "LIBGFXD_ID=\t%s\n" $$(cat ${_TMP}/CMakeLists.torch |	\
 		grep -A1 "glankk/libgfxd" |				\
-		awk '/GIT_TAG/{print $$2}' ) ;				\
-	printf "SPDLOG_ID=\t%s\n" $$(cat ${_TMP}/CMakeLists.torch |	\
-		grep -m1 -A1 "gabime/spdlog" |				\
 		awk '/GIT_TAG/{print $$2}' ) ;				\
 	printf "TINYXML2_ID=\t%s\n" $$(cat ${_TMP}/CMakeLists.torch |	\
 		grep -A1 "leethomason/tinyxml2" |			\

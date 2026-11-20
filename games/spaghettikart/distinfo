@@ -5,7 +5,6 @@ SHA256 (Kenix3-libultraship-430aedccfb727d476b7dbc6662311e41889fac5e.tar.gz) = 6
 SHA256 (KiritoDv-prism-processor-bbcbc7e3f890a5806b579361e7aa0336acd547e7.tar.gz) = modP9OfjxjDQ0yb89rM6Py1cSwVZ1Q6ywGfi18TWwX0=
 SHA256 (Neargye-semver-v1.0.0-rc.tar.gz) = NDpmfs9hnq0FunXM1rxQDnqAmkULKnn+PukiOPLs+BQ=
 SHA256 (bshoshany-thread-pool-v4.1.0.tar.gz) = vnq+y8Qgu4eRnu73KbE/98KdXOVHva4oSSMpbGlUFb0=
-SHA256 (gabime-spdlog-7e635fca68d014934b4af8a1cf874f63989352b7.tar.gz) = EBCqds3qcA6MaTqinljOsOpRyPAg4rFcgTGOLAVWKuw=
 SHA256 (glankk-libgfxd-96fd3b849f38b3a7c7b7f3ff03c5921d328e6cdf.tar.gz) = ltgw9v+cipHIBStRygL/39HUSrCp0g+Jn2XUyTEHNpY=
 SHA256 (jbeder-yaml-cpp-2f86d13775d119edbb69af52e5f566fd65c6953b.tar.gz) = kjsimBSFgbFO8h2c4p2D7KEC/2caVH39vSJyRaGZvNg=
 SHA256 (leethomason-tinyxml2-10.0.0.tar.gz) = O98VEouhZobmm84lbMRo52x7lP8sfzkcxewJ5Av/ODk=
@@ -21,7 +20,6 @@ SIZE (Kenix3-libultraship-430aedccfb727d476b7dbc6662311e41889fac5e.tar.gz) = 485
 SIZE (KiritoDv-prism-processor-bbcbc7e3f890a5806b579361e7aa0336acd547e7.tar.gz) = 21246
 SIZE (Neargye-semver-v1.0.0-rc.tar.gz) = 142723
 SIZE (bshoshany-thread-pool-v4.1.0.tar.gz) = 82513
-SIZE (gabime-spdlog-7e635fca68d014934b4af8a1cf874f63989352b7.tar.gz) = 251147
 SIZE (glankk-libgfxd-96fd3b849f38b3a7c7b7f3ff03c5921d328e6cdf.tar.gz) = 48340
 SIZE (jbeder-yaml-cpp-2f86d13775d119edbb69af52e5f566fd65c6953b.tar.gz) = 1050633
 SIZE (leethomason-tinyxml2-10.0.0.tar.gz) = 642421

@@ -1,0 +1,12 @@
+Index: tools/Torch/src/factories/sm64/LevelScriptFactory.cpp
+--- tools/Torch/src/factories/sm64/LevelScriptFactory.cpp.orig
++++ tools/Torch/src/factories/sm64/LevelScriptFactory.cpp
+@@ -206,7 +206,7 @@
+     while(processing) {
+         auto opcode = static_cast<LevelOpcode>(cmd[0x00]);
+ 
+-        SPDLOG_INFO("Processing Command {}", opcode);
++        SPDLOG_INFO("Processing Command {}", fmt::streamed(opcode));
+ 
+         std::vector<LevelArgument> arguments;
+ 

@@ -1,0 +1,12 @@
+Index: torch/src/factories/sm64/BehaviorScriptFactory.cpp
+--- torch/src/factories/sm64/BehaviorScriptFactory.cpp.orig
++++ torch/src/factories/sm64/BehaviorScriptFactory.cpp
+@@ -185,7 +185,7 @@
+     while(processing) {
+         auto opcode = static_cast<BehaviorOpcode>(cmd[0x00]);
+ 
+-        SPDLOG_INFO("Processing Command {}", opcode);
++        SPDLOG_INFO("Processing Command {}", fmt::streamed(opcode));
+ 
+         std::vector<BehaviorArgument> arguments;
+ 
