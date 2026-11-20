@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -355,13 +355,13 @@ endif()
+@@ -387,13 +387,13 @@ endif()
  
  #=================== SSE2NEON ===================
  set(SSE2NEON_DIR ${CMAKE_BINARY_DIR}/_deps/sse2neon)
@@ -17,7 +17,7 @@ Index: CMakeLists.txt
  
  include_directories(${SEMVER_DIR})
  
-@@ -670,7 +670,12 @@ if(NOT CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
+@@ -707,7 +707,12 @@ if(NOT CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
    ExternalProject_Add(TorchExternal
      PREFIX TorchExternal
      SOURCE_DIR ${CMAKE_SOURCE_DIR}/torch

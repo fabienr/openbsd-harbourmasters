@@ -1,7 +1,7 @@
 COMMENT =	game PC Port of Mario Kart 64
 
-V =		0.9.9.1pl20260310
-H =		f7aab65da475d3fc4661c166aa40f2692a8b3c52
+V =		0.9.9.1pl20260504
+H =		efdaf9d8fdc99f79527220617ba0004fb882aad3
 DISTNAME =	SpaghettiKart-${H}
 PKGNAME =	spaghettikart-${V}
 DIST_TUPLE =	github HarbourMasters SpaghettiKart ${H} .
@@ -11,17 +11,18 @@ INSTALL_PREFIX=	share/spaghettikart
 
 # make versions
 DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
-GAMECTRLDB_ID=	ff46b15524f72e75d4b258343e77d0db6c5d351d
-LIBULTRASHIP_ID=430aedccfb727d476b7dbc6662311e41889fac5e
+GAMECTRLDB_ID=	6e4243a33426734437d01db87a480e1c1847a385
+LIBULTRASHIP_ID=f5c3843fe937320b64ff754fa6bf71b13ff5e7a1
 SEMVER_ID=	v1.0.0-rc
-SSE2NEON_ID=	7880bd422269a3d6bf965b9546107561d1b2ce29
+SSE2NEON_ID=	3b70b3727edc9a151c113814129258c3423a771c
 TORCH_ID=	2d474ddb8da8b213fbdbb49d0273ce31fa955f35
 TOMLPLUSPLUS_ID=v3.4.0
 # libultraship
 IMGUI_ID=	v1.91.9b-docking
-PRISM_ID=	bbcbc7e3f890a5806b579361e7aa0336acd547e7
+PRISM_ID=	1de054450e7b3c5f777d2e3dfcb228ad120c329d
 STB_ID=		0bc88af4de5fb022db643c2d8e549a0927749354
 THREADPOOL_ID=	v4.1.0
+MONOCYPHER_ID=	0d85f98c9d9b0227e42cf795cb527dff372b40a4
 # Torch
 LIBGFXD_ID=	96fd3b849f38b3a7c7b7f3ff03c5921d328e6cdf
 TINYXML2_ID=	10.0.0
@@ -49,10 +50,12 @@ DIST_TUPLE+=	github HarbourMasters Torch ${TORCH_ID} torch
 # prism, preprocessor that uses Prism pseudo language, MIT
 # stb, single-file public domain libraries(check stb) for C/C++, MIT
 # ThreadPool, thread pool library, MIT
+# Monocypher, easy to use, easy to deploy crypto library, BSD-2 & CC-0
 DIST_TUPLE+=	github ocornut imgui ${IMGUI_ID} dist/imgui
 DIST_TUPLE+=	github KiritoDv prism-processor ${PRISM_ID} dist/prism
 DIST_TUPLE+=	github nothings stb ${STB_ID} dist/stb
 DIST_TUPLE+=	github bshoshany thread-pool ${THREADPOOL_ID} dist/ThreadPool
+DIST_TUPLE+=	github LoupVaillant Monocypher ${MONOCYPHER_ID} dist/Monocypher
 
 # tools/Torch extra depends as standalone binary:
 # libgfxd, display list decompiler library, MIT
@@ -107,7 +110,8 @@ CONFIGURE_ARGS+=\
 CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_IMGUI=${WRKSRC}/dist/imgui \
 	-DFETCHCONTENT_SOURCE_DIR_PRISM=${WRKSRC}/dist/prism \
-	-DFETCHCONTENT_SOURCE_DIR_THREADPOOL=${WRKSRC}/dist/ThreadPool
+	-DFETCHCONTENT_SOURCE_DIR_THREADPOOL=${WRKSRC}/dist/ThreadPool \
+	-DFETCHCONTENT_SOURCE_DIR_MONOCYPHER=${WRKSRC}/dist/Monocypher
 # Torch
 CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_LIBGFXD=${WRKSRC}/dist/libgfxd \
@@ -230,6 +234,9 @@ versions:
 		grep "nothings/stb" | awk -F'["/]' '{print $$8}' ) ;	\
 	printf "THREADPOOL_ID=\t%s\n" $$(cat ${_TMP}/common.cmake |	\
 		grep -A1 "bshoshany/thread-pool" |			\
+		awk '/GIT_TAG/{print $$2}' ) ;				\
+	printf "MONOCYPHER_ID=\t%s\n" $$(cat ${_TMP}/common.cmake |	\
+		grep -A1 "LoupVaillant/Monocypher" |			\
 		awk '/GIT_TAG/{print $$2}' ) ;				\
 									\
 	echo "# Torch" ;						\
