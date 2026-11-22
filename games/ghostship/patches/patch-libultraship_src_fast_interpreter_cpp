@@ -1,0 +1,37 @@
+Prevent RGBA16 texture reads beyond the resource buffer.
+
+Index: libultraship/src/fast/interpreter.cpp
+--- libultraship/src/fast/interpreter.cpp.orig
++++ libultraship/src/fast/interpreter.cpp
+@@ -926,6 +926,16 @@ void Interpreter::ImportTextureRgba16(int tile, bool i
+         return;
+     }
+ 
++    const bool boundToResource = !importReplacement && metadata->resource != nullptr;
++    size_t availableBytes = 0;
++    if (boundToResource) {
++        const uintptr_t imageAddr = reinterpret_cast<uintptr_t>(metadata->resource->ImageData);
++        const uintptr_t textureAddr = reinterpret_cast<uintptr_t>(addr);
++        if (textureAddr >= imageAddr && textureAddr - imageAddr <= metadata->resource->ImageDataSize) {
++            availableBytes = metadata->resource->ImageDataSize - (textureAddr - imageAddr);
++        }
++    }
++
+     uint32_t sizeBytes = mRdp->loaded_texture[mRdp->texture_tile[tile].tmem_index].size_bytes;
+     uint32_t fullImageLineSizeBytes =
+         mRdp->loaded_texture[mRdp->texture_tile[tile].tmem_index].full_image_line_size_bytes;
+@@ -965,9 +975,12 @@ void Interpreter::ImportTextureRgba16(int tile, bool i
+ 
+     for (uint32_t y = 0; y < height; y++) {
+         for (uint32_t x = 0; x < width; x++) {
+-            uint32_t clrIdx = (y * (fullImageLineSizeBytes / 2)) + (x);
++            size_t byteOffset = 2 * (static_cast<size_t>(y) * (fullImageLineSizeBytes / 2) + x);
+ 
+-            uint16_t col16 = (addr[2 * clrIdx] << 8) | addr[2 * clrIdx + 1];
++            uint16_t col16 = 0;
++            if (!boundToResource || (availableBytes >= 2 && byteOffset <= availableBytes - 2)) {
++                col16 = (addr[byteOffset] << 8) | addr[byteOffset + 1];
++            }
+             uint8_t a = col16 & 1;
+             uint8_t r = col16 >> 11;
+             uint8_t g = (col16 >> 6) & 0x1f;

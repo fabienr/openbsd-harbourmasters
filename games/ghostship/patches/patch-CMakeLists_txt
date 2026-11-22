@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -617,7 +617,13 @@ include(ExternalProject)
+@@ -969,7 +969,13 @@ include(ExternalProject)
  ExternalProject_Add(TorchExternal
  	PREFIX TorchExternal
      SOURCE_DIR ${CMAKE_SOURCE_DIR}/Torch
@@ -15,4 +15,4 @@ Index: CMakeLists.txt
 +      -DCMAKE_CXX_SCAN_FOR_MODULES=${CMAKE_CXX_SCAN_FOR_MODULES}
  )
  ExternalProject_Get_Property(TorchExternal install_dir)
- if (MSVC)
+ get_property(_is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)

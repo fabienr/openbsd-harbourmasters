@@ -18,8 +18,8 @@ Index: src/port/Rando/ObjectBehavior/ObjectBehavior.cpp
          if (ev->model == MODEL_EXCLAMATION_BOX) {
              return;
          }
--        ModifySpawnedObject(&event->cancelled, ev->posX, ev->posY, ev->posZ, NULL);
-+        ModifySpawnedObject(&event->cancelled, ev->posX, ev->posY, ev->posZ, 0);
+-        ModifySpawnedObject(&event->Cancelled, ev->posX, ev->posY, ev->posZ, NULL);
++        ModifySpawnedObject(&event->Cancelled, ev->posX, ev->posY, ev->posZ, 0);
      });
  
      REGISTER_LISTENER(SpawnStar, EVENT_PRIORITY_NORMAL, [](IEvent* event) {
@@ -27,8 +27,8 @@ Index: src/port/Rando/ObjectBehavior/ObjectBehavior.cpp
              return;
          }
  
--        ModifySpawnedObject(&event->cancelled, ev->posX, ev->posY, ev->posZ, NULL);
-+        ModifySpawnedObject(&event->cancelled, ev->posX, ev->posY, ev->posZ, 0);
+-        ModifySpawnedObject(&event->Cancelled, ev->posX, ev->posY, ev->posZ, NULL);
++        ModifySpawnedObject(&event->Cancelled, ev->posX, ev->posY, ev->posZ, 0);
      });
  
      REGISTER_LISTENER(SpawnCoinStar, EVENT_PRIORITY_NORMAL, [](IEvent* event) {
@@ -39,5 +39,5 @@ Index: src/port/Rando/ObjectBehavior/ObjectBehavior.cpp
 -                                NULL, randoStaticCheck.randoCheckId, randoStaticCheck.actData);
 +                                0, randoStaticCheck.randoCheckId, randoStaticCheck.actData);
  
-         event->cancelled = true;
+         event->Cancelled = true;
      });

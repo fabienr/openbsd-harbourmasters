@@ -4,10 +4,10 @@ WIP. Fix crash on exit, avoid duplicate ShutDownImGui() since the ~Fast3dWindow
 Index: libultraship/include/ship/window/gui/Gui.h
 --- libultraship/include/ship/window/gui/Gui.h.orig
 +++ libultraship/include/ship/window/gui/Gui.h
-@@ -144,6 +144,7 @@ class Gui {
-     std::unordered_map<std::string, GuiTextureMetadata> mGuiTextures;
-     uint32_t mCursorVisibleTicks = 180;
-     uint32_t mCursorVisibleSeconds = 3;
+@@ -256,6 +256,7 @@ class Gui : public Component {
+     std::shared_ptr<Window> mWindow;
+     std::shared_ptr<Config> mConfig;
+     std::shared_ptr<ResourceManager> mResourceManager;
 +    bool mImGuiInitialized = false;
  };
  } // namespace Ship

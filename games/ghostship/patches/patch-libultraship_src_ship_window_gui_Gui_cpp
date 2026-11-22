@@ -4,15 +4,15 @@ WIP. Fix crash on exit, avoid duplicate ShutDownImGui() since the ~Fast3dWindow
 Index: libultraship/src/ship/window/gui/Gui.cpp
 --- libultraship/src/ship/window/gui/Gui.cpp.orig
 +++ libultraship/src/ship/window/gui/Gui.cpp
-@@ -153,6 +153,7 @@ void Gui::Init(GuiWindowInitData windowImpl) {
-     ImGuiBackendInit();
+@@ -156,6 +156,7 @@ void Gui::OnInit(const nlohmann::json& initArgs) {
  
-     mInterpreter = dynamic_pointer_cast<Fast::Fast3dWindow>(Context::GetInstance()->GetWindow())->GetInterpreterWeak();
+     ImGuiWMInit();
+     ImGuiBackendInit();
 +    mImGuiInitialized = true;
  }
  
  void Gui::ImGuiWMInit() {
-@@ -180,6 +181,10 @@ void Gui::ImGuiWMInit() {
+@@ -166,6 +167,10 @@ float Gui::ComputeDpiScale() {
  }
  
  void Gui::ShutDownImGui(Ship::Window* window) {
@@ -20,6 +20,6 @@ Index: libultraship/src/ship/window/gui/Gui.cpp
 +        return;
 +    }
 +    mImGuiInitialized = false;
-     switch (window->GetWindowBackend()) {
- #ifdef ENABLE_OPENGL
-         case WindowBackend::FAST3D_SDL_OPENGL:
+     ImGuiWMShutdown();
+     ImGuiBackendShutdown();
+     ImGui::DestroyContext();

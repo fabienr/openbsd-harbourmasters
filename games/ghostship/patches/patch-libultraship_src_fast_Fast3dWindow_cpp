@@ -4,7 +4,7 @@ WIP. Fix crash on exit, call ShutDownImGui() to free SDL ressources before
 Index: libultraship/src/fast/Fast3dWindow.cpp
 --- libultraship/src/fast/Fast3dWindow.cpp.orig
 +++ libultraship/src/fast/Fast3dWindow.cpp
-@@ -45,6 +45,9 @@ Fast3dWindow::Fast3dWindow() : Fast3dWindow(std::vecto
+@@ -81,6 +81,9 @@ Fast3dWindow::Fast3dWindow(std::shared_ptr<Ship::Confi
  
  Fast3dWindow::~Fast3dWindow() {
      SPDLOG_DEBUG("destruct fast3dwindow");

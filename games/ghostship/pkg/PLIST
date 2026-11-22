@@ -1,7 +1,23 @@
 @bin bin/ghostship
+lib/ghostship/
+@so lib/ghostship/libtcc.so
 share/applications/ghostship.desktop
 share/doc/pkg-readmes/${PKGSTEM}
 share/ghostship/
+share/ghostship/.tcc/
+share/ghostship/.tcc/include/
+share/ghostship/.tcc/include/float.h
+share/ghostship/.tcc/include/stdalign.h
+share/ghostship/.tcc/include/stdarg.h
+share/ghostship/.tcc/include/stdatomic.h
+share/ghostship/.tcc/include/stdbool.h
+share/ghostship/.tcc/include/stddef.h
+share/ghostship/.tcc/include/stdnoreturn.h
+share/ghostship/.tcc/include/tccdefs.h
+share/ghostship/.tcc/include/tgmath.h
+share/ghostship/.tcc/include/varargs.h
+share/ghostship/.tcc/lib/
+@static-lib share/ghostship/.tcc/lib/libtcc1.a
 share/ghostship/assets/
 share/ghostship/assets/ymls/
 share/ghostship/assets/ymls/jp/

@@ -1,7 +1,7 @@
 Index: libultraship/cmake/dependencies/common.cmake
 --- libultraship/cmake/dependencies/common.cmake.orig
 +++ libultraship/cmake/dependencies/common.cmake
-@@ -52,7 +52,7 @@ endif()
+@@ -159,7 +159,7 @@ endif()
  
  #=================== STB ===================
  set(STB_DIR ${CMAKE_BINARY_DIR}/_deps/stb)
@@ -10,3 +10,30 @@ Index: libultraship/cmake/dependencies/common.cmake
  file(WRITE "${STB_DIR}/stb_impl.c" "#define STB_IMAGE_IMPLEMENTATION\n#include \"stb_image.h\"")
  
  add_library(stb STATIC)
+@@ -405,7 +405,7 @@ if(NOT TARGET libtcc)
+         )
+         target_link_libraries(tcc_native_bin PRIVATE libtcc)
+         if(NOT APPLE)
+-            target_link_libraries(tcc_native_bin PRIVATE dl m pthread)
++            target_link_libraries(tcc_native_bin PRIVATE ${CMAKE_DL_LIBS} m pthread)
+         endif()
+         set_target_properties(tcc_native_bin PROPERTIES
+             OUTPUT_NAME "tcc"
+@@ -413,7 +413,7 @@ if(NOT TARGET libtcc)
+             BUILD_RPATH "$<TARGET_FILE_DIR:libtcc>"
+         )
+ 
+-        find_program(GNU_MAKE_PROGRAM NAMES make gmake REQUIRED)
++        find_program(GNU_MAKE_PROGRAM NAMES gmake make REQUIRED)
+         add_custom_command(
+             OUTPUT "${tinycc_SOURCE_DIR}/libtcc1.a"
+             COMMAND ${GNU_MAKE_PROGRAM} -C "${tinycc_SOURCE_DIR}/lib"
+@@ -504,7 +504,7 @@ if(NOT TARGET libtcc)
+     if(ANDROID)
+         target_link_libraries(libtcc PRIVATE dl m)
+     elseif(UNIX AND NOT APPLE)
+-        target_link_libraries(libtcc PRIVATE dl m pthread)
++        target_link_libraries(libtcc PRIVATE ${CMAKE_DL_LIBS} m pthread)
+     endif()
+     
+     set_target_properties(libtcc PROPERTIES OUTPUT_NAME "tcc")
