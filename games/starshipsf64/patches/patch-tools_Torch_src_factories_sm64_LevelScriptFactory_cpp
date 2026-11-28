@@ -1,7 +1,7 @@
 Index: tools/Torch/src/factories/sm64/LevelScriptFactory.cpp
 --- tools/Torch/src/factories/sm64/LevelScriptFactory.cpp.orig
 +++ tools/Torch/src/factories/sm64/LevelScriptFactory.cpp
-@@ -206,7 +206,7 @@
+@@ -206,7 +206,7 @@ std::optional<std::shared_ptr<IParsedData>> SM64::Leve
      while(processing) {
          auto opcode = static_cast<LevelOpcode>(cmd[0x00]);
  

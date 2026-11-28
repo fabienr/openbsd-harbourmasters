@@ -1,7 +1,7 @@
 Index: tools/Torch/src/factories/sm64/GeoLayoutFactory.cpp
 --- tools/Torch/src/factories/sm64/GeoLayoutFactory.cpp.orig
 +++ tools/Torch/src/factories/sm64/GeoLayoutFactory.cpp
-@@ -328,7 +328,7 @@
+@@ -328,7 +328,7 @@ std::optional<std::shared_ptr<IParsedData>> SM64::GeoL
          auto opcode = static_cast<GeoOpcode>(cmd[0x00]);
          auto skip = false;
  
@@ -10,7 +10,7 @@ Index: tools/Torch/src/factories/sm64/GeoLayoutFactory.cpp
  
          std::vector<GeoArgument> arguments;
  
-@@ -703,7 +703,7 @@
+@@ -703,7 +703,7 @@ std::optional<std::shared_ptr<IParsedData>> SM64::GeoL
                  break;
              }
              default: {

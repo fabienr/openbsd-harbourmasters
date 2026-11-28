@@ -10,7 +10,7 @@ Index: CMakeLists.txt
  
  include_directories(${SSE2NEON_DIR})
  
-@@ -609,7 +609,12 @@ include(ExternalProject)
+@@ -611,7 +611,12 @@ include(ExternalProject)
  ExternalProject_Add(TorchExternal
  	PREFIX TorchExternal
      SOURCE_DIR ${CMAKE_SOURCE_DIR}/tools/Torch
