@@ -1,6 +1,6 @@
 COMMENT =	game PC port of The Legend of Zelda: Ocarina of Time
 
-V =		9.2.3
+V =		9.3.1
 PKGNAME =	shipwright-${V}
 DIST_TUPLE =	github HarbourMasters Shipwright ${V} .
 
@@ -15,14 +15,13 @@ MAINTAINER =	xxx
 
 # make versions
 DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
-GAMECTRLDB_ID=	c6062ec4b92254aced84843d94d379410774d907
-LIBULTRASHIP_ID=fdcaf6336776d24a6408d016b0a52243f108f250
-OTREXPORTER_ID=	32e088e28c8cdd055d4bb8f3f219d33ad37963f3
-ZAPDTR_ID=	ee3397a365c5f350a60538c88f0643f155944836
+GAMECTRLDB_ID=	f510b74438d08d7dd55ed06673f473bd1cc28b85
+LIBULTRASHIP_ID=da6daf1a50a5e46d6641408d52227e31e85e46df
+TORCH_ID=	2ab12fe9660aec04e02ee89fe81baed304a1a1d6
 # libultraship
 IMGUI_ID=	v1.91.9b-docking
 LIBGFXD_ID=	008f73dca8ebc9151b205959b17773a19c5bd0da
-PRISM_ID=	bbcbc7e3f890a5806b579361e7aa0336acd547e7
+PRISM_ID=	1de054450e7b3c5f777d2e3dfcb228ad120c329d
 STB_ID=		0bc88af4de5fb022db643c2d8e549a0927749354
 STORMLIB_ID=	v9.25
 THREADPOOL_ID=	v4.1.0
@@ -31,14 +30,12 @@ THREADPOOL_ID=	v4.1.0
 # dr_libs, audio decoding libraries for C/C++, each in a single source file, MIT
 # SDL_GameControllerDB, mappings to be used with SDL, Zlib licence
 # libultraship, reimplementations of libultra (n64 sdk) functions, MIT
-# OTRExporter, MIT
-# ZAPDTR, Zelda Asset Processor for Decomp, MIT
+# Torch, generic asset processor for games, MIT
 DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
 DIST_TUPLE+=	github mdqinc SDL_GameControllerDB ${GAMECTRLDB_ID} \
 		dist/SDL_GameControllerDB
 DIST_TUPLE+=	github Kenix3 libultraship ${LIBULTRASHIP_ID} libultraship
-DIST_TUPLE+=	github harbourmasters OTRExporter ${OTREXPORTER_ID} OTRExporter
-DIST_TUPLE+=	github harbourmasters ZAPDTR ${ZAPDTR_ID} ZAPDTR
+DIST_TUPLE+=	github HarbourMasters Torch ${TORCH_ID} torch
 
 # libultraship depends:
 # imgui, Bloat-free Graphical User interface for C++, MIT
@@ -57,8 +54,8 @@ DIST_TUPLE+=	github bshoshany thread-pool ${THREADPOOL_ID} dist/ThreadPool
 PERMIT_PACKAGE =	licence to clarify
 
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 SDL2_net bz2 c
-WANTLIB += execinfo fmt m ogg opus opusfile png spdlog
-WANTLIB += tinyxml2 vorbis vorbisenc vorbisfile z zip
+WANTLIB += fmt m ogg opus opusfile spdlog vorbis vorbisenc
+WANTLIB += vorbisfile z zip
 
 FIX_CRLF_FILES=		ZAPDTR/ZAPD/CMakeLists.txt
 
@@ -146,10 +143,10 @@ do-install:
 ### targets for port maintainer(s)
 
 _TMP=		/tmp/shipwright
-_SHIPWRIGHT_API=https://api.github.com/repos/HarbourMasters/Shipwright/contents/
+_SHIPWRIGHT_API=https://api.github.com/repos/HarbourMasters/Shipwright/contents
 _GAMECTRLDB_API=https://api.github.com/repos/mdqinc/SDL_GameControllerDB/commits
 _SHIPWRIGHT_RAW=https://raw.githubusercontent.com/HarbourMasters/Shipwright/${V}
-_ULTRASHIP_RAW=	https://raw.githubusercontent.com/Kenix3/libultraship/
+_ULTRASHIP_RAW=	https://raw.githubusercontent.com/Kenix3/libultraship
 
 versions:
 	# make versions
@@ -166,17 +163,13 @@ versions:
 	printf "GAMECTRLDB_ID=\t%s\n" $$(cat gamectrldb |		\
 		awk -F'"' '/sha/{print $$4;exit;}' ) ;			\
 									\
-	ftp -VMo libultraship ${_SHIPWRIGHT_API}/libultraship?ref=${H} ;\
+	ftp -VMo libultraship ${_SHIPWRIGHT_API}/libultraship?ref=${V} ;\
 	_ultraship_id=$$(cat libultraship | tr "," "\n" |		\
 		awk -F'["/]' '/html_url/{print $$10}' ) ;		\
 	printf "LIBULTRASHIP_ID=%s\n" $${_ultraship_id} ;		\
 									\
-	ftp -VMo otr ${_SHIPWRIGHT_API}/OTRExporter?ref=${H} ;		\
-	printf "OTREXPORTER_ID=\t%s\n" $$(cat otr | tr "," "\n" |	\
-		awk -F'["/]' '/html_url/{print $$10}' ) ;		\
-									\
-	ftp -VMo zapdtr ${_SHIPWRIGHT_API}/ZAPDTR?ref=${H} ;		\
-	printf "ZAPDTR_ID=\t%s\n" $$(cat zapdtr | tr "," "\n" |		\
+	ftp -VMo torch ${_SHIPWRIGHT_API}/torch?ref=${V} ;		\
+	printf "TORCH_ID=\t%s\n" $$(cat torch | tr "," "\n" |		\
 		awk -F'["/]' '/html_url/{print $$10}' ) ;		\
 									\
 	echo "# libultraship" ;						\

@@ -1,0 +1,14 @@
+Avoid checking zlib with git.
+
+Index: torch/CMakeLists.txt
+--- torch/CMakeLists.txt.orig
++++ torch/CMakeLists.txt
+@@ -409,7 +409,7 @@ FetchContent_Declare(
+ FetchContent_MakeAvailable(tinyxml2)
+ 
+ # Link zlib
+-if(EMSCRIPTEN OR ANDROID)
++if(EMSCRIPTEN OR ANDROID OR CMAKE_SYSTEM_NAME STREQUAL "OpenBSD")
+     find_package(ZLIB REQUIRED)
+     set(TORCH_ZLIB_TARGET ZLIB::ZLIB)
+ else()
