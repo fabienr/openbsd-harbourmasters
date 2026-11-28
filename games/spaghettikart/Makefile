@@ -1,7 +1,7 @@
 COMMENT =	game PC Port of Mario Kart 64
 
-V =		0.9.9.1pl20260504
-H =		efdaf9d8fdc99f79527220617ba0004fb882aad3
+V =		1.0.0pl20261022
+H =		ce0f9358f0505bbdeb76b1aff7a25556cda3fdef
 DISTNAME =	SpaghettiKart-${H}
 PKGNAME =	spaghettikart-${V}
 DIST_TUPLE =	github HarbourMasters SpaghettiKart ${H} .
@@ -11,10 +11,10 @@ INSTALL_PREFIX=	share/spaghettikart
 
 # make versions
 DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
-GAMECTRLDB_ID=	6e4243a33426734437d01db87a480e1c1847a385
-LIBULTRASHIP_ID=f5c3843fe937320b64ff754fa6bf71b13ff5e7a1
+GAMECTRLDB_ID=	01af257a606ebec9b932f274129c383873bbda67
+LIBULTRASHIP_ID=60c9bb713ed0850da66559fc17c556d03da649cd
 SEMVER_ID=	v1.0.0-rc
-SSE2NEON_ID=	3b70b3727edc9a151c113814129258c3423a771c
+SSE2NEON_ID=	2272251cc3ad9cba8b8c47c4065811cfb396b802
 TORCH_ID=	2d474ddb8da8b213fbdbb49d0273ce31fa955f35
 TOMLPLUSPLUS_ID=v3.4.0
 # libultraship
@@ -185,12 +185,11 @@ versions:
 	# make versions
 	@mkdir -p ${_TMP} ;						\
 									\
-	ftp -VMo ${_TMP}/CMakeLists.spaghettikart			\
-	    ${_KART_RAW}/${H}/CMakeLists.txt ;				\
+	ftp -VMo ${_TMP}/kart.cmake					\
+	    ${_KART_RAW}${H}/cmake/dependencies/common.cmake || exit 1 ;\
 	printf "DR_LIBS_ID=\t%s\n" $$(					\
-		cat ${_TMP}/CMakeLists.spaghettikart | 			\
-		grep -A1 "mackron/dr_libs" |				\
-		awk '/GIT_TAG/{print $$2}' ) ;				\
+		grep -A1 "mackron/dr_libs" ${_TMP}/kart.cmake |		\
+		awk '$$1 == "GIT_TAG" { sub(/\)$$/, "", $$2); print $$2 }' ) ; \
 									\
 	ftp -VMo ${_TMP}/gamectrldb ${_GAMECTRLDB_API} ;		\
 	printf "GAMECTRLDB_ID=\t%s\n" $$(cat ${_TMP}/gamectrldb |	\
@@ -203,8 +202,8 @@ versions:
 	printf "LIBULTRASHIP_ID=%s\n" $$_ultraship_id ;			\
 									\
 	printf "SEMVER_ID=\t%s\n" $$(					\
-		cat ${_TMP}/CMakeLists.spaghettikart |			\
-		grep "Neargye/semver" | awk -F'["/]' '{print $$9}' ) ;	\
+		grep "Neargye/semver" ${_TMP}/kart.cmake |		\
+		awk -F'["/]' '{print $$9}' ) ;				\
 									\
 	ftp -VMo ${_TMP}/sse2neon ${_SSE2NEON_API} ;			\
 	printf "SSE2NEON_ID=\t%s\n" $$(cat ${_TMP}/sse2neon |		\
@@ -216,9 +215,8 @@ versions:
 	printf "TORCH_ID=\t%s\n" $$_torch_id ;				\
 									\
 	printf "TOMLPLUSPLUS_ID=%s\n" $$(				\
-		cat ${_TMP}/CMakeLists.spaghettikart |			\
-		grep -A1 "marzer/tomlplusplus" |			\
-		awk '/GIT_TAG/{print $$2}' ) ;				\
+		grep -A1 "marzer/tomlplusplus" ${_TMP}/kart.cmake |	\
+		awk '$$1 == "GIT_TAG" { sub(/\)$$/, "", $$2); print $$2 }' ) ; \
 									\
 	echo "# libultraship" ;						\
 	_ULTRASHIP_RAW="${_ULTRASHIP_RAW}/$${_ultraship_id}" ;		\

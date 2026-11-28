@@ -1,7 +1,7 @@
 Index: torch/CMakeLists.txt
 --- torch/CMakeLists.txt.orig
 +++ torch/CMakeLists.txt
-@@ -233,32 +233,11 @@
+@@ -233,32 +233,11 @@ if(NOT USE_STANDALONE)
  	target_compile_definitions(yaml-cpp PRIVATE YAML_CPP_STATIC_DEFINE)
  endif()
  
@@ -20,7 +20,8 @@ Index: torch/CMakeLists.txt
 -
 -	FetchContent_MakeAvailable(spdlog)
 -	target_link_libraries(${PROJECT_NAME} PRIVATE spdlog)
--else()
++    target_link_libraries(${PROJECT_NAME} PRIVATE spdlog::spdlog)
+ else()
 -	find_package(spdlog QUIET)
 -    if(NOT spdlog_FOUND)
 -        FetchContent_Declare(
@@ -32,8 +33,6 @@ Index: torch/CMakeLists.txt
 -        FetchContent_MakeAvailable(spdlog)
 -    endif()
 -	target_link_libraries(${PROJECT_NAME} PUBLIC spdlog::spdlog)
-+    target_link_libraries(${PROJECT_NAME} PRIVATE spdlog::spdlog)
-+else()
 +    target_link_libraries(${PROJECT_NAME} PUBLIC spdlog::spdlog)
  endif()
  

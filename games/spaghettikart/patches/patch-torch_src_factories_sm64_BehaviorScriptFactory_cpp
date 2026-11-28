@@ -1,7 +1,7 @@
 Index: torch/src/factories/sm64/BehaviorScriptFactory.cpp
 --- torch/src/factories/sm64/BehaviorScriptFactory.cpp.orig
 +++ torch/src/factories/sm64/BehaviorScriptFactory.cpp
-@@ -185,7 +185,7 @@
+@@ -185,7 +185,7 @@ std::optional<std::shared_ptr<IParsedData>> SM64::Beha
      while(processing) {
          auto opcode = static_cast<BehaviorOpcode>(cmd[0x00]);
  
