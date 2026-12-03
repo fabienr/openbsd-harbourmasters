@@ -139,7 +139,7 @@ post-build:
 
 do-install:
 	# game
-	${INSTALL_PROGRAM} ${WRKBUILD}/soh/soh ${PREFIX}/bin/shipwrightsoh
+	${INSTALL_PROGRAM} ${WRKBUILD}/soh/soh ${PREFIX}/bin/shipwright
 	${INSTALL_DATA_DIR} ${PREFIX}/${INSTALL_PREFIX}
 	${INSTALL_DATA} ${WRKBUILD}/soh/soh.o2r ${PREFIX}/${INSTALL_PREFIX}
 	${INSTALL_DATA} \

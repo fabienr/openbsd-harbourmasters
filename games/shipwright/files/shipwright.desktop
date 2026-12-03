@@ -1,8 +1,8 @@
 [Desktop Entry]
 Version=1.0
-Name=ShipwrightSOH
-Comment=game PC port of The Legend of Zelda: Ocarina of Time
-Exec=shipwrightsoh
+Name=Shipwright
+Comment=Play The Legend of Zelda: Ocarina of Time
+Exec=shipwright
 Terminal=false
 Icon=shipwright
 Type=Application

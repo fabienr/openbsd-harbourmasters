@@ -1,4 +1,4 @@
-@bin bin/shipwrightsoh
+@bin bin/shipwright
 share/applications/shipwright.desktop
 share/doc/pkg-readmes/${PKGSTEM}
 share/pixmaps/
