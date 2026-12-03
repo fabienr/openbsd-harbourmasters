@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Name=Ghostship
-Comment=game PC Port of Super Mario 64
+Comment=Play Super Mario 64
 Exec=ghostship
 Terminal=false
 Icon=ghostship
