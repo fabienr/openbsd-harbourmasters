@@ -2,9 +2,12 @@ SHA256 (HarbourMasters-Shipwright-9.3.1.tar.gz) = qIe7LlFeIYAlyWVXWqG+mh4IkogbVK
 SHA256 (HarbourMasters-Torch-2ab12fe9660aec04e02ee89fe81baed304a1a1d6.tar.gz) = BIIpgbvR3YuCAqyv+j/0e0LXkArBKl3KDaAuYA4JzOM=
 SHA256 (Kenix3-libultraship-da6daf1a50a5e46d6641408d52227e31e85e46df.tar.gz) = GCe3hS6N56l+ioNxkMjOLuxJCapqylc1aCGgmXX8uC8=
 SHA256 (KiritoDv-prism-processor-1de054450e7b3c5f777d2e3dfcb228ad120c329d.tar.gz) = xs2aRNYuPWyU9MH5HcCUxy8TKiR+Lv9ofFrmGLya4x0=
+SHA256 (LoupVaillant-Monocypher-0d85f98c9d9b0227e42cf795cb527dff372b40a4.tar.gz) = czn4pHKdUzmtbfYboRk3+NXRY7paSe31/fPYcXtz0ak=
 SHA256 (bshoshany-thread-pool-v4.1.0.tar.gz) = vnq+y8Qgu4eRnu73KbE/98KdXOVHva4oSSMpbGlUFb0=
 SHA256 (glankk-libgfxd-008f73dca8ebc9151b205959b17773a19c5bd0da.tar.gz) = /pYANkSxMjrVlsYBE/7U81TRWtf0P/TqrrXvMVXbkOE=
+SHA256 (jbeder-yaml-cpp-yaml-cpp-0.9.0.tar.gz) = JcsEMkD4KKjFG+uDBWljS8esYDl44Pada2NVja3v1Jo=
 SHA256 (ladislav-zezula-StormLib-v9.25.tar.gz) = QU6/G90iDzyLyeuTwGO7MCOLRbLNbkA9ZBXltx0MOkA=
+SHA256 (leethomason-tinyxml2-10.0.0.tar.gz) = O98VEouhZobmm84lbMRo52x7lP8sfzkcxewJ5Av/ODk=
 SHA256 (mackron-dr_libs-da35f9d6c7374a95353fd1df1d394d44ab66cf01.tar.gz) = JwTTR/SAyhvJIjP7AXR+RVDMgDFzW26mLKmZDruIUa4=
 SHA256 (mdqinc-SDL_GameControllerDB-f510b74438d08d7dd55ed06673f473bd1cc28b85.tar.gz) = 2cO8gpgHSNlz7c7jkhs+Z07fSRXThzI2oG17e8nZPwk=
 SHA256 (nothings-stb-0bc88af4de5fb022db643c2d8e549a0927749354.tar.gz) = DgUzLwjDxFQF/aNn7NKQVY89hJO8n1NsxT4OAOvpiJg=
@@ -13,9 +16,12 @@ SIZE (HarbourMasters-Shipwright-9.3.1.tar.gz) = 17943642
 SIZE (HarbourMasters-Torch-2ab12fe9660aec04e02ee89fe81baed304a1a1d6.tar.gz) = 1390649
 SIZE (Kenix3-libultraship-da6daf1a50a5e46d6641408d52227e31e85e46df.tar.gz) = 627565
 SIZE (KiritoDv-prism-processor-1de054450e7b3c5f777d2e3dfcb228ad120c329d.tar.gz) = 22315
+SIZE (LoupVaillant-Monocypher-0d85f98c9d9b0227e42cf795cb527dff372b40a4.tar.gz) = 358396
 SIZE (bshoshany-thread-pool-v4.1.0.tar.gz) = 82513
 SIZE (glankk-libgfxd-008f73dca8ebc9151b205959b17773a19c5bd0da.tar.gz) = 47488
+SIZE (jbeder-yaml-cpp-yaml-cpp-0.9.0.tar.gz) = 1056093
 SIZE (ladislav-zezula-StormLib-v9.25.tar.gz) = 603875
+SIZE (leethomason-tinyxml2-10.0.0.tar.gz) = 642421
 SIZE (mackron-dr_libs-da35f9d6c7374a95353fd1df1d394d44ab66cf01.tar.gz) = 518741
 SIZE (mdqinc-SDL_GameControllerDB-f510b74438d08d7dd55ed06673f473bd1cc28b85.tar.gz) = 69886
 SIZE (nothings-stb-0bc88af4de5fb022db643c2d8e549a0927749354.tar.gz) = 1510217

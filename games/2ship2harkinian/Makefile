@@ -26,6 +26,7 @@ PRISM_ID=	1de054450e7b3c5f777d2e3dfcb228ad120c329d
 STB_ID=		0bc88af4de5fb022db643c2d8e549a0927749354
 STORMLIB_ID=	v9.25
 THREADPOOL_ID=	v4.1.0
+MONOCYPHER_ID=	0d85f98c9d9b0227e42cf795cb527dff372b40a4
 
 # 2ship2harkinian depends:
 # dr_libs, audio decoding libraries for C/C++, each in a single source file, MIT
@@ -47,12 +48,14 @@ DIST_TUPLE+=	github harbourmasters ZAPDTR ${ZAPDTR_ID} ZAPDTR
 # stb, single-file public domain libraries(check stb) for C/C++, MIT
 # StormLib, library that can work with Blizzard MPQ archives, MIT
 # ThreadPool, thread pool library, MIT
+# Monocypher, easy to use, easy to deploy crypto library, BSD-2 & CC-0
 DIST_TUPLE+=	github ocornut imgui ${IMGUI_ID} dist/imgui
 DIST_TUPLE+=	github glankk libgfxd ${LIBGFXD_ID} dist/libgfxd
 DIST_TUPLE+=	github KiritoDv prism-processor ${PRISM_ID} dist/prism
 DIST_TUPLE+=	github nothings stb ${STB_ID} dist/stb
 DIST_TUPLE+=	github ladislav-zezula StormLib ${STORMLIB_ID} dist/StormLib
 DIST_TUPLE+=	github bshoshany thread-pool ${THREADPOOL_ID} dist/ThreadPool
+DIST_TUPLE+=	github LoupVaillant Monocypher ${MONOCYPHER_ID} dist/Monocypher
 
 PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
 
@@ -95,6 +98,7 @@ CONFIGURE_ARGS+=	-DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 
 # use pre-fetch depends
 CONFIGURE_ARGS+=\
+	-DFETCHCONTENT_FULLY_DISCONNECTED=ON \
 	-DFETCHCONTENT_SOURCE_DIR_DR_LIBS=${WRKSRC}/dist/dr_libs
 # libultraship
 CONFIGURE_ARGS+=\
@@ -102,7 +106,8 @@ CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_LIBGFXD=${WRKSRC}/dist/libgfxd \
 	-DFETCHCONTENT_SOURCE_DIR_PRISM=${WRKSRC}/dist/prism \
 	-DFETCHCONTENT_SOURCE_DIR_STORMLIB=${WRKSRC}/dist/StormLib \
-	-DFETCHCONTENT_SOURCE_DIR_THREADPOOL=${WRKSRC}/dist/ThreadPool
+	-DFETCHCONTENT_SOURCE_DIR_THREADPOOL=${WRKSRC}/dist/ThreadPool \
+	-DFETCHCONTENT_SOURCE_DIR_MONOCYPHER=${WRKSRC}/dist/Monocypher
 
 NO_TEST =		Yes
 
@@ -203,6 +208,9 @@ versions:
 		awk '/GIT_TAG/{print $$2}' ) ;				\
 	printf "THREADPOOL_ID=\t%s\n" $$(cat ${_TMP}/common.cmake |	\
 		grep -A1 "bshoshany/thread-pool" |			\
+		awk '/GIT_TAG/{print $$2}' ) ;				\
+	printf "MONOCYPHER_ID=\t%s\n" $$(cat ${_TMP}/common.cmake |	\
+		grep -A1 "LoupVaillant/Monocypher" |			\
 		awk '/GIT_TAG/{print $$2}' ) ;
 
 .include <bsd.port.mk>
