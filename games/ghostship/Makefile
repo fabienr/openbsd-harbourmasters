@@ -75,8 +75,7 @@ CATEGORIES =	games emulators
 
 MAINTAINER =	xxx
 
-# MIT
-PERMIT_PACKAGE =	Yes
+PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
 
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 c fmt m mbedcrypto
 WANTLIB += mbedtls mbedx509 spdlog tinyxml2 z zip

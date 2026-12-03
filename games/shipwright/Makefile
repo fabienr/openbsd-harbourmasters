@@ -51,7 +51,7 @@ DIST_TUPLE+=	github nothings stb ${STB_ID} dist/stb
 DIST_TUPLE+=	github ladislav-zezula StormLib ${STORMLIB_ID} dist/StormLib
 DIST_TUPLE+=	github bshoshany thread-pool ${THREADPOOL_ID} dist/ThreadPool
 
-PERMIT_PACKAGE =	licence to clarify
+PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
 
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 SDL2_net bz2 c
 WANTLIB += fmt m ogg opus opusfile spdlog vorbis vorbisenc

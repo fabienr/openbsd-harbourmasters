@@ -62,8 +62,7 @@ CATEGORIES =	games emulators
 
 MAINTAINER =	xxx
 
-# CC0 1.0 Universal
-PERMIT_PACKAGE =	Yes
+PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
 
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 bz2 c fmt m ogg
 WANTLIB += spdlog tinyxml2 vorbis vorbisenc vorbisfile
