@@ -6,7 +6,6 @@ SHA256 (LoupVaillant-Monocypher-0d85f98c9d9b0227e42cf795cb527dff372b40a4.tar.gz)
 SHA256 (Net64DD-tinycc-b535a12296966b9da907d8f16b54e3c12c7d6882.tar.gz) = yKxv5V/aNDv5HPZQlJG6YUvrC9mixe3q2g6brDBphqk=
 SHA256 (bshoshany-thread-pool-v4.1.0.tar.gz) = vnq+y8Qgu4eRnu73KbE/98KdXOVHva4oSSMpbGlUFb0=
 SHA256 (cimgui-cimgui-1.91.9bdock.tar.gz) = 8YdRye5o1A3z2v6RyIUIS6XWDoQUD/cCeR9oaXrCeaE=
-SHA256 (gabime-spdlog-79524ddd08a4ec981b7fea76afd08ee05f83755d.tar.gz) = xt7oRONaVMyA46t2quIxB2PgtJxzl1Sd+k1GV9lzcTg=
 SHA256 (glankk-libgfxd-96fd3b849f38b3a7c7b7f3ff03c5921d328e6cdf.tar.gz) = ltgw9v+cipHIBStRygL/39HUSrCp0g+Jn2XUyTEHNpY=
 SHA256 (jbeder-yaml-cpp-yaml-cpp-0.9.0.tar.gz) = JcsEMkD4KKjFG+uDBWljS8esYDl44Pada2NVja3v1Jo=
 SHA256 (leethomason-tinyxml2-10.0.0.tar.gz) = O98VEouhZobmm84lbMRo52x7lP8sfzkcxewJ5Av/ODk=
@@ -23,7 +22,6 @@ SIZE (LoupVaillant-Monocypher-0d85f98c9d9b0227e42cf795cb527dff372b40a4.tar.gz) =
 SIZE (Net64DD-tinycc-b535a12296966b9da907d8f16b54e3c12c7d6882.tar.gz) = 1034198
 SIZE (bshoshany-thread-pool-v4.1.0.tar.gz) = 82513
 SIZE (cimgui-cimgui-1.91.9bdock.tar.gz) = 390372
-SIZE (gabime-spdlog-79524ddd08a4ec981b7fea76afd08ee05f83755d.tar.gz) = 281845
 SIZE (glankk-libgfxd-96fd3b849f38b3a7c7b7f3ff03c5921d328e6cdf.tar.gz) = 48340
 SIZE (jbeder-yaml-cpp-yaml-cpp-0.9.0.tar.gz) = 1056093
 SIZE (leethomason-tinyxml2-10.0.0.tar.gz) = 642421
