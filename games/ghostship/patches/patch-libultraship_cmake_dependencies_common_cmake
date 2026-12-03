@@ -1,16 +1,17 @@
 Index: libultraship/cmake/dependencies/common.cmake
 --- libultraship/cmake/dependencies/common.cmake.orig
 +++ libultraship/cmake/dependencies/common.cmake
-@@ -159,7 +159,7 @@ endif()
+@@ -159,7 +159,8 @@ endif()
  
  #=================== STB ===================
  set(STB_DIR ${CMAKE_BINARY_DIR}/_deps/stb)
 -file(DOWNLOAD "https://github.com/nothings/stb/raw/0bc88af4de5fb022db643c2d8e549a0927749354/stb_image.h" "${STB_DIR}/stb_image.h")
-+#file(DOWNLOAD "https://github.com/nothings/stb/raw/0bc88af4de5fb022db643c2d8e549a0927749354/stb_image.h" "${STB_DIR}/stb_image.h")
++file(DOWNLOAD "https://github.com/nothings/stb/raw/0bc88af4de5fb022db643c2d8e549a0927749354/stb_image.h" "${STB_DIR}/stb_image.h"
++    EXPECTED_HASH SHA256=c54b15a689e6a1f32c75e2ec23afa442e3e0e37e894b73c1974d08679b20dd5c)
  file(WRITE "${STB_DIR}/stb_impl.c" "#define STB_IMAGE_IMPLEMENTATION\n#include \"stb_image.h\"")
  
  add_library(stb STATIC)
-@@ -405,7 +405,7 @@ if(NOT TARGET libtcc)
+@@ -405,7 +406,7 @@ if(NOT TARGET libtcc)
          )
          target_link_libraries(tcc_native_bin PRIVATE libtcc)
          if(NOT APPLE)
@@ -19,7 +20,7 @@ Index: libultraship/cmake/dependencies/common.cmake
          endif()
          set_target_properties(tcc_native_bin PROPERTIES
              OUTPUT_NAME "tcc"
-@@ -413,7 +413,7 @@ if(NOT TARGET libtcc)
+@@ -413,7 +414,7 @@ if(NOT TARGET libtcc)
              BUILD_RPATH "$<TARGET_FILE_DIR:libtcc>"
          )
  
@@ -28,7 +29,7 @@ Index: libultraship/cmake/dependencies/common.cmake
          add_custom_command(
              OUTPUT "${tinycc_SOURCE_DIR}/libtcc1.a"
              COMMAND ${GNU_MAKE_PROGRAM} -C "${tinycc_SOURCE_DIR}/lib"
-@@ -504,7 +504,7 @@ if(NOT TARGET libtcc)
+@@ -504,7 +505,7 @@ if(NOT TARGET libtcc)
      if(ANDROID)
          target_link_libraries(libtcc PRIVATE dl m)
      elseif(UNIX AND NOT APPLE)
