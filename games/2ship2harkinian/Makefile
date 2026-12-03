@@ -14,11 +14,12 @@ HOMEPAGE =	https://www.shipofharkinian.com/
 MAINTAINER =	xxx
 
 # make versions
-DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
 GAMECTRLDB_ID=	4e87e3c6c2574f49e1cdf8526b6f829b61e5ccb3
 LIBULTRASHIP_ID=7cb10226e7875ec48ceec2f841d00afd84eef964
 OTREXPORTER_ID=	32e088e28c8cdd055d4bb8f3f219d33ad37963f3
 ZAPDTR_ID=	ee3397a365c5f350a60538c88f0643f155944836
+# 2ship2harkinian
+DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
 # libultraship
 IMGUI_ID=	v1.91.9b-docking
 LIBGFXD_ID=	008f73dca8ebc9151b205959b17773a19c5bd0da
@@ -29,23 +30,23 @@ THREADPOOL_ID=	v4.1.0
 MONOCYPHER_ID=	0d85f98c9d9b0227e42cf795cb527dff372b40a4
 
 # 2ship2harkinian depends:
-# dr_libs, audio decoding libraries for C/C++, each in a single source file, MIT
 # SDL_GameControllerDB, mappings to be used with SDL, Zlib licence
 # libultraship, reimplementations of libultra (n64 sdk) functions, MIT
 # OTRExporter, MIT
 # ZAPDTR, Zelda Asset Processor for Decomp, MIT
-DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
+# dr_libs, single-file audio decoders for C/C++, public domain or MIT-0
 DIST_TUPLE+=	github mdqinc SDL_GameControllerDB ${GAMECTRLDB_ID} \
 		dist/SDL_GameControllerDB
 DIST_TUPLE+=	github Kenix3 libultraship ${LIBULTRASHIP_ID} libultraship
 DIST_TUPLE+=	github harbourmasters OTRExporter ${OTREXPORTER_ID} OTRExporter
 DIST_TUPLE+=	github harbourmasters ZAPDTR ${ZAPDTR_ID} ZAPDTR
+DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
 
 # libultraship depends:
 # imgui, Bloat-free Graphical User interface for C++, MIT
 # libgfxd, display list decompiler library, MIT
 # prism, preprocessor that uses Prism pseudo language, MIT
-# stb, single-file public domain libraries(check stb) for C/C++, MIT
+# stb, single-file libraries for C/C++, public domain or MIT
 # StormLib, library that can work with Blizzard MPQ archives, MIT
 # ThreadPool, thread pool library, MIT
 # Monocypher, easy to use, easy to deploy crypto library, BSD-2 & CC-0
@@ -145,43 +146,44 @@ do-install:
 ### targets for port maintainer(s)
 
 _TMP=		/tmp/2ship2harkinian
-_2SHIP_API=https://api.github.com/repos/HarbourMasters/2ship2harkinian/contents/
+_2SHIP_API=	https://api.github.com/repos/HarbourMasters/2ship2harkinian
 _GAMECTRLDB_API=https://api.github.com/repos/mdqinc/SDL_GameControllerDB/commits
-_2SHIP_RAW=https://raw.githubusercontent.com/HarbourMasters/2ship2harkinian/
-_ULTRASHIP_RAW=	https://raw.githubusercontent.com/Kenix3/libultraship/
+_2SHIP_RAW=	https://raw.githubusercontent.com/HarbourMasters/2ship2harkinian
+_ULTRASHIP_RAW=	https://raw.githubusercontent.com/Kenix3/libultraship
 
 versions:
 	# make versions
 	@mkdir -p ${_TMP} ;						\
-									\
-	ftp -VMo ${_TMP}/CMakeLists.2ship2harkinian			\
-	    ${_2SHIP_RAW}/${V}/mm/CMakeLists.txt ;			\
-	printf "DR_LIBS_ID=\t%s\n" $$(					\
-		cat ${_TMP}/CMakeLists.2ship2harkinian |		\
-		grep -A1 "mackron/dr_libs" |				\
-		awk '/GIT_TAG/{print $$2}' ) ;				\
 									\
 	ftp -VMo ${_TMP}/gamectrldb ${_GAMECTRLDB_API} ;		\
 	printf "GAMECTRLDB_ID=\t%s\n" $$(cat ${_TMP}/gamectrldb |	\
 		grep -m1 "sha" | awk -F'"' '{print $$4}' ) ;		\
 									\
 	ftp -VMo ${_TMP}/libultraship					\
-	    ${_2SHIP_API}/libultraship?ref=${V} ;			\
+	    ${_2SHIP_API}/contents/libultraship?ref=${V} ;		\
 	_ultraship_id=$$(cat ${_TMP}/libultraship | tr "," "\n" |	\
 		grep "html_url" | awk -F'["/]' '{print $$10}' ) ;	\
 	printf "LIBULTRASHIP_ID=%s\n" $$_ultraship_id ;			\
 									\
 	ftp -VMo ${_TMP}/otrexporter					\
-		${_2SHIP_API}/OTRExporter?ref=${V} ;			\
+	    ${_2SHIP_API}/contents/OTRExporter?ref=${V} ;		\
 	printf "OTREXPORTER_ID=\t%s\n" $$(				\
 		cat ${_TMP}/otrexporter | tr "," "\n" |			\
 		grep "html_url" | awk -F'["/]' '{print $$10}' ) ;	\
 									\
 	ftp -VMo ${_TMP}/zapdtr						\
-		${_2SHIP_API}/ZAPDTR?ref=${V} ;				\
+	    ${_2SHIP_API}/contents/ZAPDTR?ref=${V} ;			\
 	printf "ZAPDTR_ID=\t%s\n" $$(					\
 		cat ${_TMP}/zapdtr | tr "," "\n" | 			\
 		grep "html_url" | awk -F'["/]' '{print $$10}' ) ;	\
+									\
+	echo "# 2ship2harkinian" ;					\
+	ftp -VMo ${_TMP}/CMakeLists.2ship2harkinian			\
+	    ${_2SHIP_RAW}/${V}/mm/CMakeLists.txt ;			\
+	printf "DR_LIBS_ID=\t%s\n" $$(					\
+		cat ${_TMP}/CMakeLists.2ship2harkinian |		\
+		grep -A1 "mackron/dr_libs" |				\
+		awk '/GIT_TAG/{print $$2}' ) ;				\
 									\
 	echo "# libultraship" ;						\
 	_ULTRASHIP_RAW="${_ULTRASHIP_RAW}/$${_ultraship_id}" ;		\

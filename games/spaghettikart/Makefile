@@ -10,12 +10,13 @@ DIST_TUPLE =	github HarbourMasters SpaghettiKart ${H} .
 INSTALL_PREFIX=	share/spaghettikart
 
 # make versions
-DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
 GAMECTRLDB_ID=	01af257a606ebec9b932f274129c383873bbda67
 LIBULTRASHIP_ID=60c9bb713ed0850da66559fc17c556d03da649cd
-SEMVER_ID=	v1.0.0-rc
 SSE2NEON_ID=	2272251cc3ad9cba8b8c47c4065811cfb396b802
 TORCH_ID=	2d474ddb8da8b213fbdbb49d0273ce31fa955f35
+# spaghettikart
+DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
+SEMVER_ID=	v1.0.0-rc
 TOMLPLUSPLUS_ID=v3.4.0
 # libultraship
 IMGUI_ID=	v1.91.9b-docking
@@ -29,26 +30,26 @@ TINYXML2_ID=	10.0.0
 YAMLCPP_ID=	2f86d13775d119edbb69af52e5f566fd65c6953b
 
 # spaghettikart depends:
-# dr_libs, audio decoding libraries for C/C++, each in a single source file, MIT
 # SDL_GameControllerDB, mappings to be used with SDL, Zlib licence
 # libultraship, reimplementations of libultra (n64 sdk) functions, MIT
-# semver, semantic Versioning for modern C++, MIT
 # sse2neon, translator from Intel SSE intrinsics to Arm/Aarch64 NEON, MIT
-# tomlplusplus, header-only TOML config file parser and serializer, MIT
 # Torch, generic asset processor for games, MIT
-DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
+# dr_libs, single-file audio decoders for C/C++, public domain or MIT-0
+# semver, semantic Versioning for modern C++, MIT
+# tomlplusplus, header-only TOML config file parser and serializer, MIT
 DIST_TUPLE+=	github mdqinc SDL_GameControllerDB ${GAMECTRLDB_ID} \
 		dist/SDL_GameControllerDB
 DIST_TUPLE+=	github Kenix3 libultraship ${LIBULTRASHIP_ID} libultraship
-DIST_TUPLE+=	github Neargye semver ${SEMVER_ID} dist/semver
 DIST_TUPLE+=	github DLTcollab sse2neon ${SSE2NEON_ID} dist/sse2neon
-DIST_TUPLE+=	github marzer tomlplusplus ${TOMLPLUSPLUS_ID} dist/tomlplusplus
 DIST_TUPLE+=	github HarbourMasters Torch ${TORCH_ID} torch
+DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
+DIST_TUPLE+=	github Neargye semver ${SEMVER_ID} dist/semver
+DIST_TUPLE+=	github marzer tomlplusplus ${TOMLPLUSPLUS_ID} dist/tomlplusplus
 
 # libultraship depends:
 # imgui, Bloat-free Graphical User interface for C++, MIT
 # prism, preprocessor that uses Prism pseudo language, MIT
-# stb, single-file public domain libraries(check stb) for C/C++, MIT
+# stb, single-file libraries for C/C++, public domain or MIT
 # ThreadPool, thread pool library, MIT
 # Monocypher, easy to use, easy to deploy crypto library, BSD-2 & CC-0
 DIST_TUPLE+=	github ocornut imgui ${IMGUI_ID} dist/imgui
@@ -169,7 +170,7 @@ do-install:
 ### targets for port maintainer(s)
 
 _TMP=		/tmp/spaghettikart
-_KART_API=https://api.github.com/repos/HarbourMasters/SpaghettiKart/contents/
+_KART_API=	https://api.github.com/repos/HarbourMasters/SpaghettiKart
 _SSE2NEON_API=	https://api.github.com/repos/DLTcollab/sse2neon/commits
 _GAMECTRLDB_API=https://api.github.com/repos/mdqinc/SDL_GameControllerDB/commits
 _HM_RAW=	https://raw.githubusercontent.com/HarbourMasters
@@ -181,38 +182,37 @@ versions:
 	# make versions
 	@mkdir -p ${_TMP} ;						\
 									\
-	ftp -VMo ${_TMP}/kart.cmake					\
-	    ${_KART_RAW}${H}/cmake/dependencies/common.cmake || exit 1 ;\
-	printf "DR_LIBS_ID=\t%s\n" $$(					\
-		grep -A1 "mackron/dr_libs" ${_TMP}/kart.cmake |		\
-		awk '$$1 == "GIT_TAG" { sub(/\)$$/, "", $$2); print $$2 }' ) ; \
-									\
 	ftp -VMo ${_TMP}/gamectrldb ${_GAMECTRLDB_API} ;		\
 	printf "GAMECTRLDB_ID=\t%s\n" $$(cat ${_TMP}/gamectrldb |	\
 		grep -m1 "sha" | awk -F'"' '{print $$4}' ) ;		\
 									\
 	ftp -VMo ${_TMP}/libultraship					\
-	    ${_KART_API}/libultraship?ref=${H} ;			\
+	    ${_KART_API}/contents/libultraship?ref=${H} ;		\
 	_ultraship_id=$$(cat ${_TMP}/libultraship | tr "," "\n" |	\
 		grep "html_url" | awk -F'["/]' '{print $$10}' ) ;	\
 	printf "LIBULTRASHIP_ID=%s\n" $$_ultraship_id ;			\
-									\
-	printf "SEMVER_ID=\t%s\n" $$(					\
-		grep "Neargye/semver" ${_TMP}/kart.cmake |		\
-		awk -F'["/]' '{print $$9}' ) ;				\
 									\
 	ftp -VMo ${_TMP}/sse2neon ${_SSE2NEON_API} ;			\
 	printf "SSE2NEON_ID=\t%s\n" $$(cat ${_TMP}/sse2neon |		\
 		grep -m1 "sha" | awk -F'"' '{print $$4}' ) ;		\
 									\
-	ftp -VMo ${_TMP}/torch ${_KART_API}/torch?ref=${H} ;		\
+	ftp -VMo ${_TMP}/torch ${_KART_API}/contents/torch?ref=${H} ;	\
 	_torch_id=$$(cat ${_TMP}/torch | tr "," "\n" | 			\
 		grep "html_url" | awk -F'["/]' '{print $$10}' ) ;	\
 	printf "TORCH_ID=\t%s\n" $$_torch_id ;				\
 									\
+	echo "# spaghettikart" ;					\
+	ftp -VMo ${_TMP}/kart.cmake					\
+	    ${_KART_RAW}${H}/cmake/dependencies/common.cmake || exit 1 ;\
+	printf "DR_LIBS_ID=\t%s\n" $$(					\
+		grep -A1 "mackron/dr_libs" ${_TMP}/kart.cmake |		\
+		awk -F'[[:blank:])]+' '/GIT_TAG/{print $$3}' ) ;	\
+	printf "SEMVER_ID=\t%s\n" $$(					\
+		grep "Neargye/semver" ${_TMP}/kart.cmake |		\
+		awk -F'["/]' '{print $$9}' ) ;				\
 	printf "TOMLPLUSPLUS_ID=%s\n" $$(				\
 		grep -A1 "marzer/tomlplusplus" ${_TMP}/kart.cmake |	\
-		awk '$$1 == "GIT_TAG" { sub(/\)$$/, "", $$2); print $$2 }' ) ; \
+		awk -F'[[:blank:])]+' '/GIT_TAG/{print $$3}' ) ;	\
 									\
 	echo "# libultraship" ;						\
 	_ULTRASHIP_RAW="${_ULTRASHIP_RAW}/$${_ultraship_id}" ;		\

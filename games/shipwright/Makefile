@@ -14,10 +14,11 @@ HOMEPAGE =	https://www.shipofharkinian.com/
 MAINTAINER =	xxx
 
 # make versions
-DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
 GAMECTRLDB_ID=	f510b74438d08d7dd55ed06673f473bd1cc28b85
 LIBULTRASHIP_ID=da6daf1a50a5e46d6641408d52227e31e85e46df
 TORCH_ID=	2ab12fe9660aec04e02ee89fe81baed304a1a1d6
+# shipwright
+DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
 # libultraship
 IMGUI_ID=	v1.91.9b-docking
 LIBGFXD_ID=	008f73dca8ebc9151b205959b17773a19c5bd0da
@@ -31,21 +32,21 @@ TINYXML2_ID=	10.0.0
 YAMLCPP_ID=	yaml-cpp-0.9.0
 
 # Shipwright depends:
-# dr_libs, audio decoding libraries for C/C++, each in a single source file, MIT
 # SDL_GameControllerDB, mappings to be used with SDL, Zlib licence
 # libultraship, reimplementations of libultra (n64 sdk) functions, MIT
 # Torch, generic asset processor for games, MIT
-DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
+# dr_libs, single-file audio decoders for C/C++, public domain or MIT-0
 DIST_TUPLE+=	github mdqinc SDL_GameControllerDB ${GAMECTRLDB_ID} \
 		dist/SDL_GameControllerDB
 DIST_TUPLE+=	github Kenix3 libultraship ${LIBULTRASHIP_ID} libultraship
 DIST_TUPLE+=	github HarbourMasters Torch ${TORCH_ID} torch
+DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
 
 # libultraship depends:
 # imgui, Bloat-free Graphical User interface for C++, MIT
 # libgfxd, display list decompiler library, MIT
 # prism, preprocessor that uses Prism pseudo language, MIT
-# stb, single-file public domain libraries(check stb) for C/C++, MIT
+# stb, single-file libraries for C/C++, public domain or MIT
 # StormLib, library that can work with Blizzard MPQ archives, MIT
 # ThreadPool, thread pool library, MIT
 # Monocypher, easy to use, easy to deploy crypto library, BSD-2 & CC-0
@@ -167,12 +168,6 @@ versions:
 	@mkdir -p ${_TMP} ;						\
 	cd ${_TMP} ;							\
 									\
-	ftp -VMo CMakeLists.shipwright					\
-	    ${_SHIPWRIGHT_RAW}/soh/CMakeLists.txt ;			\
-	printf "DR_LIBS_ID=\t%s\n" $$(cat CMakeLists.shipwright |	\
-		grep -A1 "mackron/dr_libs" |				\
-		awk '/GIT_TAG/{print $$2}' ) ;				\
-									\
 	ftp -VMo gamectrldb ${_GAMECTRLDB_API} ;			\
 	printf "GAMECTRLDB_ID=\t%s\n" $$(cat gamectrldb |		\
 		awk -F'"' '/sha/{print $$4;exit;}' ) ;			\
@@ -186,6 +181,13 @@ versions:
 	_torch_id=$$(cat torch | tr "," "\n" |				\
 		awk -F'["/]' '/html_url/{print $$10}' ) ;		\
 	printf "TORCH_ID=\t%s\n" $${_torch_id} ;			\
+									\
+	echo "# shipwright" ;						\
+	ftp -VMo CMakeLists.shipwright					\
+	    ${_SHIPWRIGHT_RAW}/soh/CMakeLists.txt ;			\
+	printf "DR_LIBS_ID=\t%s\n" $$(cat CMakeLists.shipwright |	\
+		grep -A1 "mackron/dr_libs" |				\
+		awk '/GIT_TAG/{print $$2}' ) ;				\
 									\
 	echo "# libultraship" ;						\
 	_ULTRASHIP_RAW="${_ULTRASHIP_RAW}/$${_ultraship_id}" ;		\

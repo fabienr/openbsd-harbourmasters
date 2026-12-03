@@ -28,17 +28,17 @@ TINYXML2_ID=	10.0.0
 YAMLCPP_ID=	yaml-cpp-0.9.0
 
 # Ghostship depends:
-# dr_libs, audio decoding libraries for C/C++, each in a single source file, MIT
 # SDL_GameControllerDB, mappings to be used with SDL, Zlib licence
 # libultraship, reimplementations of libultra (n64 sdk) functions, MIT
 # Torch, generic asset processor for games, MIT
+# dr_libs, single-file audio decoders for C/C++, public domain or MIT-0
 # cimgui, c-api for imgui, MIT
 # IXWebSocket, websocket and http client and server library, BSD-3
-DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
 DIST_TUPLE+=	github mdqinc SDL_GameControllerDB ${GAMECTRLDB_ID} \
 		dist/SDL_GameControllerDB
 DIST_TUPLE+=	github Kenix3 libultraship ${LIBULTRASHIP_ID} libultraship
 DIST_TUPLE+=	github HarbourMasters Torch ${TORCH_ID} Torch
+DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
 DIST_TUPLE+=	github cimgui cimgui ${CIMGUI_ID} dist/cimgui
 DIST_TUPLE+=	github machinezone IXWebSocket ${IXWEBSOCKET_ID} \
 		dist/IXWebSocket
@@ -46,7 +46,7 @@ DIST_TUPLE+=	github machinezone IXWebSocket ${IXWEBSOCKET_ID} \
 # libultraship depends:
 # imgui, Bloat-free Graphical User interface for C++, MIT
 # prism, preprocessor that uses Prism pseudo language, MIT
-# stb, single-file public domain libraries(check stb) for C/C++, MIT
+# stb, single-file libraries for C/C++, public domain or MIT
 # ThreadPool, thread pool library, MIT
 # Monocypher, easy to use, easy to deploy crypto library, BSD-2 & CC-0
 # Tiny C Compiler, C Scripting Everywhere, smallest ANSI C compiler, LGPL-2.1
@@ -206,14 +206,14 @@ versions:
 									\
 	echo "# ghostship" ;						\
 	_GHOSTSHIP_RAW="${_GHOSTSHIP_RAW}/${V}/CMakeLists.txt" ;	\
-	ftp -VMo ${_TMP}/CMakeLists.ghostship $${_GHOSTSHIP_RAW} ;	\
-	printf "DR_LIBS_ID=\t%s\n" $$(cat ${_TMP}/CMakeLists.ghostship |\
+	ftp -VMo ${_TMP}/ghost.cmake $${_GHOSTSHIP_RAW} ;		\
+	printf "DR_LIBS_ID=\t%s\n" $$(cat ${_TMP}/ghost.cmake |		\
 		grep -A1 "mackron/dr_libs" |				\
 		awk '/GIT_TAG/{print $$2}' ) ;				\
-	printf "CIMGUI_ID=\t%s\n" $$(cat ${_TMP}/CMakeLists.ghostship |	\
+	printf "CIMGUI_ID=\t%s\n" $$(cat ${_TMP}/ghost.cmake |		\
 		grep -A1 "cimgui/cimgui" |				\
 		awk '/GIT_TAG/{print $$2}' ) ;				\
-	printf "IXWEBSOCKET_ID=\t%s\n" $$(cat ${_TMP}/CMakeLists.ghostship |\
+	printf "IXWEBSOCKET_ID=\t%s\n" $$(cat ${_TMP}/ghost.cmake |	\
 		grep -A1 "machinezone/IXWebSocket" |			\
 		awk '/GIT_TAG/{print $$2}' ) ;				\
 									\

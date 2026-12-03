@@ -10,11 +10,12 @@ DIST_TUPLE =	github HarbourMasters Starship ${H} .
 INSTALL_PREFIX=	share/starshipsf64
 
 # make versions
-DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
 GAMECTRLDB_ID=	01af257a606ebec9b932f274129c383873bbda67
 LIBULTRASHIP_ID=eaaf9d0fc91e2c400f49ef2a1f8547a691ce4d3c
 SSE2NEON_ID=	2272251cc3ad9cba8b8c47c4065811cfb396b802
 TORCH_ID=	cd92cc0f161c5e79e36f5dda0d0029edd3fc8d50
+# starship
+DR_LIBS_ID=	da35f9d6c7374a95353fd1df1d394d44ab66cf01
 # libultraship
 IMGUI_ID=	v1.91.9b-docking
 PRISM_ID=	bbcbc7e3f890a5806b579361e7aa0336acd547e7
@@ -26,22 +27,22 @@ TINYXML2_ID=	10.0.0
 YAMLCPP_ID=	2f86d13775d119edbb69af52e5f566fd65c6953b
 
 # Starship depends:
-# dr_libs, audio decoding libraries for C/C++, each in a single source file, MIT
 # SDL_GameControllerDB, mappings to be used with SDL, Zlib licence
 # libultraship, reimplementations of libultra (n64 sdk) functions, MIT
 # sse2neon, translator from Intel SSE intrinsics to Arm/Aarch64 NEON, MIT
 # Torch, generic asset processor for games, MIT
-DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
+# dr_libs, single-file audio decoders for C/C++, public domain or MIT-0
 DIST_TUPLE+=	github mdqinc SDL_GameControllerDB ${GAMECTRLDB_ID} \
 		dist/SDL_GameControllerDB
 DIST_TUPLE+=	github Kenix3 libultraship ${LIBULTRASHIP_ID} libultraship
 DIST_TUPLE+=	github DLTcollab sse2neon ${SSE2NEON_ID} dist/sse2neon
 DIST_TUPLE+=	github HarbourMasters Torch ${TORCH_ID} tools/Torch
+DIST_TUPLE+=	github mackron dr_libs ${DR_LIBS_ID} dist/dr_libs
 
 # libultraship depends:
 # imgui, Bloat-free Graphical User interface for C++, MIT
 # prism, preprocessor that uses Prism pseudo language, MIT
-# stb, single-file public domain libraries(check stb) for C/C++, MIT
+# stb, single-file libraries for C/C++, public domain or MIT
 # ThreadPool, thread pool library, MIT
 DIST_TUPLE+=	github ocornut imgui ${IMGUI_ID} dist/imgui
 DIST_TUPLE+=	github KiritoDv prism-processor ${PRISM_ID} dist/prism
@@ -164,12 +165,6 @@ versions:
 	# make versions
 	@mkdir -p ${_TMP} ;						\
 									\
-	ftp -VMo ${_TMP}/CMakeLists.starship				\
-	    ${_STARSHIP_RAW}/${H}/CMakeLists.txt ;			\
-	printf "DR_LIBS_ID=\t%s\n" $$(cat ${_TMP}/CMakeLists.starship |	\
-		grep -A1 "mackron/dr_libs" |				\
-		awk '/GIT_TAG/{print $$2}' ) ;				\
-									\
 	ftp -VMo ${_TMP}/gamectrldb ${_GAMECTRLDB_API} ;		\
 	printf "GAMECTRLDB_ID=\t%s\n" $$(cat ${_TMP}/gamectrldb |	\
 		grep -m1 "sha" | awk -F'"' '{print $$4}' ) ;		\
@@ -188,6 +183,13 @@ versions:
 	_torch_id=$$(cat ${_TMP}/torch | tr "," "\n" | 			\
 		grep "html_url" | awk -F'["/]' '{print $$10}' ) ;	\
 	printf "TORCH_ID=\t%s\n" $$_torch_id ;				\
+									\
+	echo "# starship" ;						\
+	ftp -VMo ${_TMP}/CMakeLists.starship				\
+	    ${_STARSHIP_RAW}/${H}/CMakeLists.txt ;			\
+	printf "DR_LIBS_ID=\t%s\n" $$(cat ${_TMP}/CMakeLists.starship |	\
+		grep -A1 "mackron/dr_libs" |				\
+		awk '/GIT_TAG/{print $$2}' ) ;				\
 									\
 	echo "# libultraship" ;						\
 	_ULTRASHIP_RAW="${_ULTRASHIP_RAW}/$${_ultraship_id}" ;		\
