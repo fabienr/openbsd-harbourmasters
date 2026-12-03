@@ -98,13 +98,9 @@ CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
 # system install
 CONFIGURE_ARGS+=	-DNON_PORTABLE=ON \
 			-DCMAKE_INSTALL_PREFIX=${LOCALBASE}/${INSTALL_PREFIX}
-# OpenBSD specific:
-# CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND, clang-scan-deps is not in base
-# port set CMAKE_CXX_STANDARD 20 but not for modules themselves
-# disable cmake scan for modules to build on base-clang
-CONFIGURE_ARGS+=	-DCMAKE_CXX_SCAN_FOR_MODULES=OFF
-# temporarily disable the Vulkan renderer
-CONFIGURE_ARGS+=	-DCMAKE_DISABLE_FIND_PACKAGE_Vulkan=TRUE
+
+# disable Vulkan
+CONFIGURE_ARGS+=	-DCMAKE_DISABLE_FIND_PACKAGE_Vulkan=ON
 
 # use pre-fetch depends
 CONFIGURE_ARGS+=\
