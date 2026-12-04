@@ -1,0 +1,56 @@
+Use system spdlog.
+Avoid checking zlib with git.
+
+Index: Torch/CMakeLists.txt
+--- Torch/CMakeLists.txt.orig
++++ Torch/CMakeLists.txt
+@@ -352,22 +352,12 @@ if(NOT USE_STANDALONE)
+ 	target_compile_definitions(yaml-cpp PRIVATE YAML_CPP_STATIC_DEFINE)
+ endif()
+ 
++find_package(spdlog CONFIG REQUIRED)
+ if(USE_STANDALONE)
+     if(EMSCRIPTEN)
+         set(CMAKE_CXX_FLAGS_DEBUG "-O3")
+-        set(SPDLOG_USE_STD_FORMAT ON)
+     endif()
+ 
+-	find_package(spdlog QUIET)
+-	if(NOT spdlog_FOUND)
+-		FetchContent_Declare(
+-			spdlog
+-			GIT_REPOSITORY https://github.com/gabime/spdlog.git
+-			GIT_TAG 79524ddd08a4ec981b7fea76afd08ee05f83755d
+-		)
+-
+-		FetchContent_MakeAvailable(spdlog)
+-	endif()
+ 	target_link_libraries(${PROJECT_NAME} PRIVATE spdlog::spdlog)
+ 
+ 	if (MSVC)
+@@ -388,16 +378,6 @@ if(USE_STANDALONE)
+ 		target_link_libraries(${PROJECT_NAME} PRIVATE ZLIB::ZLIB)
+ 	endif()
+ else()
+-	find_package(spdlog QUIET)
+-    if(NOT spdlog_FOUND)
+-        FetchContent_Declare(
+-            spdlog
+-            GIT_REPOSITORY https://github.com/gabime/spdlog.git
+-            GIT_TAG 79524ddd08a4ec981b7fea76afd08ee05f83755d
+-        )
+-
+-        FetchContent_MakeAvailable(spdlog)
+-    endif()
+ 	target_link_libraries(${PROJECT_NAME} PUBLIC spdlog::spdlog)
+ endif()
+ 
+@@ -412,7 +392,7 @@ FetchContent_Declare(
+ FetchContent_MakeAvailable(tinyxml2)
+ 
+ # Link zlib
+-if(EMSCRIPTEN OR ANDROID)
++if(EMSCRIPTEN OR ANDROID OR CMAKE_SYSTEM_NAME STREQUAL "OpenBSD")
+     find_package(ZLIB REQUIRED)
+     set(TORCH_ZLIB_TARGET ZLIB::ZLIB)
+ else()
