@@ -6,8 +6,10 @@ DISTNAME =	SpaghettiKart-${H}
 PKGNAME =	spaghettikart-${V}
 DIST_TUPLE =	github HarbourMasters SpaghettiKart ${H} .
 
-# install location
-INSTALL_PREFIX=	share/spaghettikart
+CATEGORIES =	games emulators
+HOMEPAGE =	https://harbourmasters.github.io/SpaghettiKart/
+MAINTAINER =	xxx
+PERMIT_PACKAGE=	Contains SGI code with redistribution restrictions
 
 # make versions
 GAMECTRLDB_ID=	01af257a606ebec9b932f274129c383873bbda67
@@ -68,12 +70,6 @@ DIST_TUPLE+=	github glankk libgfxd ${LIBGFXD_ID} dist/libgfxd
 DIST_TUPLE+=	github jbeder yaml-cpp ${YAMLCPP_ID} dist/yaml-cpp
 DIST_TUPLE+=	github leethomason tinyxml2 ${TINYXML2_ID} dist/tinyxml2
 
-CATEGORIES =	games emulators
-
-MAINTAINER =	xxx
-
-PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
-
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 c fmt m ogg spdlog
 WANTLIB += tinyxml2 vorbis vorbisenc vorbisfile zip
 
@@ -116,6 +112,8 @@ CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_TINYXML2=${WRKSRC}/dist/tinyxml2
 
 NO_TEST =		Yes
+
+INSTALL_PREFIX =	share/spaghettikart
 
 _PATCHES=${WRKSRC}/libultraship/cmake/dependencies/patches
 pre-patch:

@@ -6,8 +6,10 @@ DISTNAME =	Starship-${H}
 PKGNAME =	starshipsf64-${V}
 DIST_TUPLE =	github HarbourMasters Starship ${H} .
 
-# install location
-INSTALL_PREFIX=	share/starshipsf64
+CATEGORIES =	games emulators
+HOMEPAGE =	https://www.harbourmasters.org/
+MAINTAINER =	xxx
+PERMIT_PACKAGE=	Contains SGI code with redistribution restrictions
 
 # make versions
 GAMECTRLDB_ID=	01af257a606ebec9b932f274129c383873bbda67
@@ -59,12 +61,6 @@ DIST_TUPLE+=	github glankk libgfxd ${LIBGFXD_ID} dist/libgfxd
 DIST_TUPLE+=	github jbeder yaml-cpp ${YAMLCPP_ID} dist/yaml-cpp
 DIST_TUPLE+=	github leethomason tinyxml2 ${TINYXML2_ID} dist/tinyxml2
 
-CATEGORIES =	games emulators
-
-MAINTAINER =	xxx
-
-PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
-
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 bz2 c fmt m ogg
 WANTLIB += spdlog tinyxml2 vorbis vorbisenc vorbisfile
 WANTLIB += z zip
@@ -106,6 +102,8 @@ CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_TINYXML2=${WRKSRC}/dist/tinyxml2
 
 NO_TEST =		Yes
+
+INSTALL_PREFIX =	share/starshipsf64
 
 _PATCHES=${WRKSRC}/libultraship/cmake/dependencies/patches
 pre-patch:

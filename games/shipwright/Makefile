@@ -5,14 +5,10 @@ H =		f0599f9
 PKGNAME =	shipwright-${V}
 DIST_TUPLE =	github HarbourMasters Shipwright ${V} .
 
-# install location
-INSTALL_PREFIX=	share/shipwright
-
 CATEGORIES =	games emulators
-
-HOMEPAGE =	https://www.shipofharkinian.com/
-
+HOMEPAGE =	https://www.harbourmasters.org/
 MAINTAINER =	xxx
+PERMIT_PACKAGE=	Contains SGI code with redistribution restrictions
 
 # make versions
 GAMECTRLDB_ID=	f510b74438d08d7dd55ed06673f473bd1cc28b85
@@ -64,8 +60,6 @@ DIST_TUPLE+=	github LoupVaillant Monocypher ${MONOCYPHER_ID} dist/Monocypher
 # tinyxml2, C++ XML parser easy to integrate, Zlib licence
 DIST_TUPLE+=	github jbeder yaml-cpp ${YAMLCPP_ID} dist/yaml-cpp
 DIST_TUPLE+=	github leethomason tinyxml2 ${TINYXML2_ID} dist/tinyxml2
-
-PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
 
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 SDL2_net bz2 c
 WANTLIB += fmt m ogg opus opusfile spdlog vorbis vorbisenc
@@ -122,6 +116,8 @@ CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_TINYXML2=${WRKSRC}/dist/tinyxml2
 
 NO_TEST =		Yes
+
+INSTALL_PREFIX =	share/shipwright
 
 _PATCHES=${WRKSRC}/libultraship/cmake/dependencies/patches
 pre-patch:

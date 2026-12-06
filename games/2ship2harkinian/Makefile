@@ -2,17 +2,13 @@ COMMENT =	game PC port of The Legend of Zelda: Majora's Mask
 
 V =		5.0.1
 H =		8a24047
-PKGNAME=	twoshiptwoharkinian-${V}
+PKGNAME =	twoshiptwoharkinian-${V}
 DIST_TUPLE =	github 2ship2harkinian 2ship2harkinian ${V} .
 
-# install location
-INSTALL_PREFIX=	share/2ship2harkinian
-
 CATEGORIES =	games emulators
-
 HOMEPAGE =	https://www.shipofharkinian.com/
-
 MAINTAINER =	xxx
+PERMIT_PACKAGE=	Contains SGI code with redistribution restrictions
 
 # make versions
 GAMECTRLDB_ID=	4e87e3c6c2574f49e1cdf8526b6f829b61e5ccb3
@@ -58,8 +54,6 @@ DIST_TUPLE+=	github nothings stb ${STB_ID} dist/stb
 DIST_TUPLE+=	github ladislav-zezula StormLib ${STORMLIB_ID} dist/StormLib
 DIST_TUPLE+=	github bshoshany thread-pool ${THREADPOOL_ID} dist/ThreadPool
 DIST_TUPLE+=	github LoupVaillant Monocypher ${MONOCYPHER_ID} dist/Monocypher
-
-PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
 
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 bz2 c execinfo
 WANTLIB += fmt m ogg opus opusfile png spdlog tinyxml2
@@ -111,6 +105,8 @@ CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_MONOCYPHER=${WRKSRC}/dist/Monocypher
 
 NO_TEST =		Yes
+
+INSTALL_PREFIX =	share/2ship2harkinian
 
 _PATCHES=${WRKSRC}/libultraship/cmake/dependencies/patches
 pre-patch:

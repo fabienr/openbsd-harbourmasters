@@ -5,8 +5,10 @@ H =		deb091c
 PKGNAME =	ghostship-${V}
 DIST_TUPLE =	github HarbourMasters Ghostship ${V} .
 
-# install location
-INSTALL_PREFIX=	share/ghostship
+CATEGORIES =	games emulators
+HOMEPAGE =	https://www.harbourmasters.org/
+MAINTAINER =	xxx
+PERMIT_PACKAGE =Contains SGI code with redistribution restrictions
 
 # make versions
 GAMECTRLDB_ID=	4e87e3c6c2574f49e1cdf8526b6f829b61e5ccb3
@@ -69,12 +71,6 @@ DIST_TUPLE+=	github glankk libgfxd ${LIBGFXD_ID} dist/libgfxd
 DIST_TUPLE+=	github jbeder yaml-cpp ${YAMLCPP_ID} dist/yaml-cpp
 DIST_TUPLE+=	github leethomason tinyxml2 ${TINYXML2_ID} dist/tinyxml2
 
-CATEGORIES =	games emulators
-
-MAINTAINER =	xxx
-
-PERMIT_PACKAGE =	Contains SGI code with redistribution restrictions
-
 WANTLIB += ${COMPILER_LIBCXX} GL SDL2 c fmt m mbedcrypto
 WANTLIB += mbedtls mbedx509 spdlog tinyxml2 z zip
 
@@ -127,6 +123,8 @@ CONFIGURE_ARGS+=\
 	-DFETCHCONTENT_SOURCE_DIR_TINYXML2=${WRKSRC}/dist/tinyxml2
 
 NO_TEST =		Yes
+
+INSTALL_PREFIX =	share/ghostship
 
 _PATCHES=${WRKSRC}/libultraship/cmake/dependencies/patches
 pre-patch:
