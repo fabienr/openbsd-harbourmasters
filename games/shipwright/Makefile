@@ -134,10 +134,6 @@ pre-configure:
 	@mkdir -p ${WRKBUILD}/_deps/stb
 	@cp ${WRKSRC}/dist/stb/stb_image.h ${WRKBUILD}/_deps/stb/
 
-post-build:
-	# Generate soh.o2r
-	@${MODCMAKE_BUILD_TARGET} -t GenerateSohOtr
-
 do-install:
 	# game
 	${INSTALL_PROGRAM} ${WRKBUILD}/soh/soh ${PREFIX}/bin/shipwright
