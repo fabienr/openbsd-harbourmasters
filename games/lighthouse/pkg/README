@@ -1,0 +1,19 @@
+To run lighthouse you have to provide game assets, a ROM in z64 format.
+
+https://github.com/HarbourMasters/Lighthouse
+https://github.com/sanni/cartreader
+
+lighthouse opens its built-in file browser to let you choose the ROM.
+It writes bk.o2r to ~/.local/share/bk, or to $XDG_DATA_HOME/*
+
+For a better UI experience you may use a texture pack:
+https://evilgames.eu/texture-packs.htm
+
+Pre-made .o2r are directly compatible with lighthouse and are built from:
+https://github.com/GhostlyDark/BK-Reloaded
+
+For example, to use HD pack:
+cd ~/.local/share/bk/mods/
+ftp https://evilgames.eu/files/texture-packs/bk-reloaded-v0.2.1-lh-o2r-hd.7z
+7z x bk-reloaded-v0.2.1-lh-o2r-hd.7z
+rm bk-reloaded-v0.2.1-lh-o2r-hd.7z

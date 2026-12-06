@@ -1,0 +1,93 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig
++++ CMakeLists.txt
+@@ -31,41 +31,6 @@ list(GET NATO_PHONETIC_ALPHABET ${PATCH_INDEX} PROJECT
+ set(PROJECT_BUILD_NAME "Montauk ${PROJECT_PATCH_WORD}" CACHE STRING "" FORCE)
+ #set(PROJECT_TEAM "SonicDcer & Lywx" CACHE STRING "" FORCE)
+ 
+-# Get Git Information
+-execute_process(
+-    COMMAND git branch --show-current
+-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+-    OUTPUT_VARIABLE GIT_BRANCH
+-    OUTPUT_STRIP_TRAILING_WHITESPACE
+-)
+-
+-set(CMAKE_PROJECT_GIT_BRANCH "${GIT_BRANCH}" CACHE STRING "Git branch" FORCE)
+-
+-execute_process(
+-    COMMAND git rev-parse HEAD
+-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+-    OUTPUT_VARIABLE GIT_COMMIT_HASH
+-    OUTPUT_STRIP_TRAILING_WHITESPACE
+-)
+-
+-# Get only the first 7 characters of the hash
+-string(SUBSTRING "${GIT_COMMIT_HASH}" 0 7 SHORT_COMMIT_HASH)
+-
+-set(CMAKE_PROJECT_GIT_COMMIT_HASH "${SHORT_COMMIT_HASH}" CACHE STRING "Git commit hash" FORCE)
+-
+-execute_process(
+-    COMMAND git describe --tags --abbrev=0 --exact-match HEAD
+-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+-    OUTPUT_VARIABLE GIT_COMMIT_TAG
+-    OUTPUT_STRIP_TRAILING_WHITESPACE
+-)
+-
+-if(NOT GIT_COMMIT_TAG)
+-    set(GIT_COMMIT_TAG "" CACHE STRING "Git commit tag" FORCE)
+-endif()
+-
+-set(CMAKE_PROJECT_GIT_COMMIT_TAG "${GIT_COMMIT_TAG}" CACHE STRING "Git commit tag" FORCE)
+-
+ # Set the minimum version of CMake and the deployment target for macOS
+ set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
+ 
+@@ -301,11 +266,8 @@ if (MSVC)
+ endif()
+ 
+ #=================== SSE2NEON ===================
+-set(SSE2NEON_DIR ${CMAKE_BINARY_DIR}/_deps/sse2neon)
+-file(DOWNLOAD "https://raw.githubusercontent.com/DLTcollab/sse2neon/refs/heads/master/sse2neon.h" "${SSE2NEON_DIR}/sse2neon.h")
++include_directories(${CMAKE_SOURCE_DIR}/dist/sse2neon)
+ 
+-include_directories(${SSE2NEON_DIR})
+-
+ FetchContent_Declare(
+     dr_libs
+     GIT_REPOSITORY https://github.com/mackron/dr_libs.git
+@@ -490,9 +452,7 @@ else()
+         "Vorbis::vorbisenc"
+         "Vorbis::vorbisfile"
+ 	)
+-    if(UNIX AND NOT APPLE)
+-        list(APPEND ADDITIONAL_LIBRARY_DEPENDENCIES dl)
+-    endif()
++    list(APPEND ADDITIONAL_LIBRARY_DEPENDENCIES ${CMAKE_DL_LIBS})
+ endif()
+ 
+ option(USE_STANDALONE "Build as a standalone executable" OFF)
+@@ -739,12 +699,22 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClan
+   endif()
+ endif()
+ 
++if(CMAKE_SYSTEM_NAME STREQUAL "OpenBSD")
++    target_link_libraries(${PROJECT_NAME} PRIVATE execinfo)
++endif()
++
+ if(NOT CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
+ include(ExternalProject)
+ ExternalProject_Add(TorchExternal
+ 	PREFIX TorchExternal
+     SOURCE_DIR ${CMAKE_SOURCE_DIR}/Torch
+-    CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/Torch -DENABLE_ASAN=${ENABLE_ASAN} -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
++    CMAKE_ARGS
++      -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/Torch
++      -DENABLE_ASAN=${ENABLE_ASAN}
++      -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}
++      -DFETCHCONTENT_SOURCE_DIR_DR_LIBS=${FETCHCONTENT_SOURCE_DIR_DR_LIBS}
++      -DFETCHCONTENT_SOURCE_DIR_LIBGFXD=${FETCHCONTENT_SOURCE_DIR_LIBGFXD}
++      -DFETCHCONTENT_SOURCE_DIR_YAML-CPP=${FETCHCONTENT_SOURCE_DIR_YAML-CPP}
+ )
+ #set_target_properties(TorchExternal PROPERTIES EXCLUDE_FROM_DEFAULT_BUILD TRUE)
+ ExternalProject_Get_Property(TorchExternal install_dir)

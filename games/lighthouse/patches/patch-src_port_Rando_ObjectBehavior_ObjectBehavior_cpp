@@ -1,0 +1,12 @@
+Index: src/port/Rando/ObjectBehavior/ObjectBehavior.cpp
+--- src/port/Rando/ObjectBehavior/ObjectBehavior.cpp.orig
++++ src/port/Rando/ObjectBehavior/ObjectBehavior.cpp
+@@ -106,7 +106,7 @@ int32_t GetJinjoActorMarkerId(actor_e actorId) {
+         }
+     }
+ 
+-    return NULL;
++    return 0;
+ }
+ 
+ Actor* FindActorByRandoCheckId(RandoCheckId randoCheckId) {

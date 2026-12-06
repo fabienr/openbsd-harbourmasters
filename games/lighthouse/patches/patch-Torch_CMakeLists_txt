@@ -1,0 +1,43 @@
+Index: Torch/CMakeLists.txt
+--- Torch/CMakeLists.txt.orig
++++ Torch/CMakeLists.txt
+@@ -248,9 +248,7 @@ if (BUILD_STORMLIB)
+ endif()
+ 
+ if(NOT MSVC)
+-    set(CMAKE_CXX_FLAGS_DEBUG "-g")
+-    set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+-    set(CMAKE_CXX_FLAGS "-Wno-narrowing")
++    target_compile_options(${PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Wno-narrowing>)
+ else()
+     target_compile_options(${PROJECT_NAME} PRIVATE
+         $<$<CONFIG:Debug>:
+@@ -408,17 +406,10 @@ else()
+ endif()
+ 
+ # Link TinyXML2
+-set(tinyxml2_BUILD_TESTING OFF)
+-FetchContent_Declare(
+-    tinyxml2
+-    GIT_REPOSITORY https://github.com/leethomason/tinyxml2.git
+-    GIT_TAG 10.0.0
+-    OVERRIDE_FIND_PACKAGE
+-)
+-FetchContent_MakeAvailable(tinyxml2)
++find_package(tinyxml2 CONFIG REQUIRED)
+ 
+ # Link zlib
+-if(EMSCRIPTEN OR ANDROID)
++if(EMSCRIPTEN OR ANDROID OR CMAKE_SYSTEM_NAME STREQUAL "OpenBSD")
+     find_package(ZLIB REQUIRED)
+     set(TORCH_ZLIB_TARGET ZLIB::ZLIB)
+ else()
+@@ -437,7 +428,7 @@ else()
+     set(TORCH_ZLIB_TARGET zlibstatic)
+ endif()
+ 
+-target_link_libraries(${PROJECT_NAME} PRIVATE tinyxml2 ${TORCH_ZLIB_TARGET} yaml-cpp N64Graphics BinaryTools)
++target_link_libraries(${PROJECT_NAME} PRIVATE tinyxml2::tinyxml2 ${TORCH_ZLIB_TARGET} yaml-cpp N64Graphics BinaryTools)
+ 
+ if(BUILD_UI)
+     target_link_libraries(${PROJECT_NAME} PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,libultraship>")

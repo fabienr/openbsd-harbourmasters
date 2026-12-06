@@ -1,0 +1,34 @@
+OpenBSD defines NULL as nullptr in C++. Map absent collection IDs to zero.
+
+Index: src/port/Rando/StaticData/Checks.cpp
+--- src/port/Rando/StaticData/Checks.cpp.orig
++++ src/port/Rando/StaticData/Checks.cpp
+@@ -1,6 +1,8 @@
+ #include "StaticData.h"
+ #include "port/ShipUtils.h"
+ 
++#include <type_traits>
++
+ #include "prop.h"
+ #include "include/core1/sns.h"
+ extern "C" {
+@@ -12,10 +14,18 @@ namespace Rando {
+ namespace StaticData {
+ std::array<std::string, RC_MAX> CheckNames = std::array<std::string, RC_MAX>();
+ 
++static constexpr int32_t CollectionId(auto id) {
++    if constexpr (std::is_null_pointer_v<decltype(id)>) {
++        return 0;
++    } else {
++        return id;
++    }
++}
++
+ #define RC(id, type, world, actor, cId, x, y, z)      \
+     {                                                 \
+         id, {                                         \
+-            id, #id, type, world, actor, cId, x, y, z \
++            id, #id, type, world, actor, CollectionId(cId), x, y, z \
+         }                                             \
+     }
+ 

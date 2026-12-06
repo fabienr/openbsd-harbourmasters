@@ -1,0 +1,26 @@
+@bin bin/lighthouse
+share/applications/lighthouse.desktop
+share/doc/pkg-readmes/${PKGSTEM}
+share/lighthouse/
+share/lighthouse/assets/
+share/lighthouse/assets/yaml/
+share/lighthouse/assets/yaml/jp/
+share/lighthouse/assets/yaml/jp/rev0/
+share/lighthouse/assets/yaml/jp/rev0/assets.yaml
+share/lighthouse/assets/yaml/jp/rev0/soundfont.yaml
+share/lighthouse/assets/yaml/pal/
+share/lighthouse/assets/yaml/pal/rev0/
+share/lighthouse/assets/yaml/pal/rev0/assets.yaml
+share/lighthouse/assets/yaml/pal/rev0/soundfont.yaml
+share/lighthouse/assets/yaml/us/
+share/lighthouse/assets/yaml/us/rev0/
+share/lighthouse/assets/yaml/us/rev0/assets.yaml
+share/lighthouse/assets/yaml/us/rev0/hashes.yaml
+share/lighthouse/assets/yaml/us/rev0/soundfont.yaml
+share/lighthouse/assets/yaml/us/rev1/
+share/lighthouse/assets/yaml/us/rev1/assets.yaml
+share/lighthouse/assets/yaml/us/rev1/soundfont.yaml
+share/lighthouse/config.yml
+share/lighthouse/gamecontrollerdb.txt
+share/lighthouse/lighthouse.o2r
+share/pixmaps/lighthouse.png

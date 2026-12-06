@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Lighthouse
+Comment=Play Banjo-Kazooie
+Exec=lighthouse
+Terminal=false
+Icon=lighthouse
+Type=Application
+Categories=Game;Retro;
