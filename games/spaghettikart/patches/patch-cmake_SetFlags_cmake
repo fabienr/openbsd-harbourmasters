@@ -1,0 +1,12 @@
+Index: cmake/SetFlags.cmake
+--- cmake/SetFlags.cmake.orig
++++ cmake/SetFlags.cmake
+@@ -124,7 +124,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
+   NON_MATCHING=1
+   NON_EQUIVALENT=1
+   AVOID_UB=1
+-  SPAGHETTI_VERSION="${PROJECT_VERSION}")
++  SPAGHETTI_VERSION="${Spaghettify_VERSION}")
+ 
+ target_compile_definitions(${PROJECT_NAME} PRIVATE "$<$<CONFIG:Debug>:_DEBUG>")
+ 
