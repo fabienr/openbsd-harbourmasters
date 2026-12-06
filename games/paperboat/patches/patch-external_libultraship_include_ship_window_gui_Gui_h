@@ -1,0 +1,14 @@
+WIP. Fix crash on exit, avoid duplicate ShutDownImGui() since the ~Fast3dWindow
+ now call it directly to free SDL ressources before SDL_Quit() is called.
+
+Index: external/libultraship/include/ship/window/gui/Gui.h
+--- external/libultraship/include/ship/window/gui/Gui.h.orig
++++ external/libultraship/include/ship/window/gui/Gui.h
+@@ -253,6 +253,7 @@ class Gui {
+     std::shared_ptr<GameOverlay> mGameOverlay;
+     std::shared_ptr<GuiMenuBar> mMenuBar;
+     std::shared_ptr<GuiWindow> mMenu;
++    bool mImGuiInitialized = false;
+ };
+ } // namespace Ship
+ 

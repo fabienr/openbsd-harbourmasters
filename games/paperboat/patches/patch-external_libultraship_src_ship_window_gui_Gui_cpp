@@ -1,0 +1,25 @@
+WIP. Fix crash on exit, avoid duplicate ShutDownImGui() since the ~Fast3dWindow
+ now call it directly to free SDL ressources before SDL_Quit() is called.
+
+Index: external/libultraship/src/ship/window/gui/Gui.cpp
+--- external/libultraship/src/ship/window/gui/Gui.cpp.orig
++++ external/libultraship/src/ship/window/gui/Gui.cpp
+@@ -123,6 +123,7 @@ void Gui::Init() {
+ 
+     ImGuiWMInit();
+     ImGuiBackendInit();
++    mImGuiInitialized = true;
+ }
+ 
+ void Gui::ImGuiWMInit() {
+@@ -133,6 +134,10 @@ float Gui::ComputeDpiScale() {
+ }
+ 
+ void Gui::ShutDownImGui(Ship::Window* window) {
++    if (!mImGuiInitialized) {
++        return;
++    }
++    mImGuiInitialized = false;
+     ImGuiWMShutdown();
+     ImGuiBackendShutdown();
+     ImGui::DestroyContext();

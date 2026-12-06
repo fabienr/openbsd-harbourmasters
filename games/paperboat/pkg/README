@@ -1,0 +1,7 @@
+To run paperboat you have to provide game assets, a ROM in z64 format.
+
+https://github.com/HarbourMasters/PaperBoat
+https://github.com/sanni/cartreader
+
+paperboat opens its built-in file browser to let you choose the ROM.
+It writes pm64.o2r to ~/.local/share/boat, or to $XDG_DATA_HOME/*

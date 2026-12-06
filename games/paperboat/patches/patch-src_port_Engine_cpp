@@ -1,0 +1,24 @@
+Supply the app name before the libultraship context exists.
+Keep the extraction callback alive until the in-game file browser returns.
+
+Index: src/port/Engine.cpp
+--- src/port/Engine.cpp.orig
++++ src/port/Engine.cpp
+@@ -191,7 +191,7 @@ static bool AnyRomArchiveExists() {
+ }
+ 
+ GameEngine::GameEngine() {
+-    const std::string assets_path = Ship::Context::LocateFileAcrossAppDirs("paperboat.o2r");
++    const std::string assets_path = Ship::Context::LocateFileAcrossAppDirs("paperboat.o2r", "boat");
+     portArchiveExists = std::filesystem::exists(assets_path);
+ 
+ #if defined(_WIN32) && defined(_DEBUG)
+@@ -642,7 +642,7 @@ void GameEngine::RunExtract(int argc, char* argv[]) {
+                         };
+                         if (args.empty()) {
+                             promptStep = PS_WAIT;
+-                            extract.SelectGameFromUI([&](bool picked) {
++                            extract.SelectGameFromUI([&, startExtract](bool picked) {
+                                 if (!picked) {
+                                     promptStep = PS_FILE_CHECK;
+                                     return;

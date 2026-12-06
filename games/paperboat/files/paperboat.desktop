@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=PaperBoat
+Comment=Play Paper Mario 64
+Exec=paperboat
+Terminal=false
+Icon=paperboat
+Type=Application
+Categories=Game;Retro;
