@@ -1,6 +1,7 @@
 COMMENT =	game PC port of The Legend of Zelda: Ocarina of Time
 
 V =		9.3.1
+H =		f0599f9
 PKGNAME =	shipwright-${V}
 DIST_TUPLE =	github HarbourMasters Shipwright ${V} .
 
@@ -98,6 +99,10 @@ CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=Release \
 # system install
 CONFIGURE_ARGS+=	-DNON_PORTABLE=ON \
 			-DCMAKE_INSTALL_PREFIX=${LOCALBASE}/${INSTALL_PREFIX}
+
+# release metadata
+CONFIGURE_ARGS+=	-DCMAKE_PROJECT_GIT_COMMIT_HASH=${H} \
+			-DCMAKE_PROJECT_GIT_COMMIT_TAG=${V}
 
 # use pre-fetch depends
 CONFIGURE_ARGS+=\

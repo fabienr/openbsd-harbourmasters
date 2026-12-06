@@ -1,6 +1,7 @@
 COMMENT =	game PC Port of Super Mario 64
 
 V =		3.0.0
+H =		deb091c
 PKGNAME =	ghostship-${V}
 DIST_TUPLE =	github HarbourMasters Ghostship ${V} .
 
@@ -101,6 +102,10 @@ CONFIGURE_ARGS+=	-DNON_PORTABLE=ON \
 
 # disable Vulkan
 CONFIGURE_ARGS+=	-DCMAKE_DISABLE_FIND_PACKAGE_Vulkan=ON
+
+# release metadata
+CONFIGURE_ARGS+=	-DCMAKE_PROJECT_GIT_COMMIT_HASH=${H} \
+			-DCMAKE_PROJECT_GIT_COMMIT_TAG=${V}
 
 # use pre-fetch depends
 CONFIGURE_ARGS+=\

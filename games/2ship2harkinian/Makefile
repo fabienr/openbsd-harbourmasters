@@ -1,6 +1,7 @@
 COMMENT =	game PC port of The Legend of Zelda: Majora's Mask
 
 V =		5.0.1
+H =		8a24047
 PKGNAME=	twoshiptwoharkinian-${V}
 DIST_TUPLE =	github 2ship2harkinian 2ship2harkinian ${V} .
 
@@ -91,6 +92,10 @@ CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=Release \
 # system install
 CONFIGURE_ARGS+=	-DNON_PORTABLE=ON \
 			-DCMAKE_INSTALL_PREFIX=${LOCALBASE}/${INSTALL_PREFIX}
+
+# release metadata
+CONFIGURE_ARGS+=	-DCMAKE_PROJECT_GIT_COMMIT_HASH=${H} \
+			-DCMAKE_PROJECT_GIT_COMMIT_TAG=${V}
 
 # use pre-fetch depends
 CONFIGURE_ARGS+=\
