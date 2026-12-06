@@ -1,16 +1,15 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -220,7 +220,7 @@ endif()
+@@ -220,7 +220,6 @@ endif()
  
  #=================== SSE2NEON ===================
  set(SSE2NEON_DIR ${CMAKE_BINARY_DIR}/_deps/sse2neon)
 -file(DOWNLOAD "https://raw.githubusercontent.com/DLTcollab/sse2neon/refs/heads/master/sse2neon.h" "${SSE2NEON_DIR}/sse2neon.h")
-+#file(DOWNLOAD "https://raw.githubusercontent.com/DLTcollab/sse2neon/refs/heads/master/sse2neon.h" "${SSE2NEON_DIR}/sse2neon.h")
  
  include_directories(${SSE2NEON_DIR})
  
-@@ -611,7 +611,11 @@ include(ExternalProject)
+@@ -611,7 +610,11 @@ include(ExternalProject)
  ExternalProject_Add(TorchExternal
  	PREFIX TorchExternal
      SOURCE_DIR ${CMAKE_SOURCE_DIR}/tools/Torch
