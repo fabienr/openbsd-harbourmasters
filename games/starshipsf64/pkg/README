@@ -1,10 +1,10 @@
 To run starshipsf64 you have to provide game assets, a ROM in z64 format.
 
-There are some links that could help in this regard.
 https://github.com/HarbourMasters/Starship
 https://github.com/sanni/cartreader
 
 starshipsf64 opens a dialog to let you choose the ROM in z64 format.
+It writes sf64.o2r to ~/.local/share/ship, or to $XDG_DATA_HOME/*.
 Depending on your desktop environment, install one of the dialog helper:
 
 doas pkg_add zenity # dialogs for GNOME

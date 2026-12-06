@@ -1,11 +1,11 @@
 To run 2ship2harkinian you have to provide game assets, a ROM in z64 format.
 
-There are some links that could help in this regard.
 https://github.com/HarbourMasters/2ship2harkinian/
 https://www.shipofharkinian.com/setup-guide/dump-guide
 https://github.com/sanni/cartreader
 
 2ship2harkinian opens a dialog to let you choose the ROM in z64 format.
+It writes mm.o2r to ~/.local/share/2ship, or to $XDG_DATA_HOME/*.
 Depending on your desktop environment, install one of the dialog helper:
 
 doas pkg_add zenity # dialogs for GNOME
@@ -17,7 +17,7 @@ https://evilgames.eu/texture-packs.htm
 Pre-made .o2r are directly compatible with 2ship2harkinian and are built from:
 https://github.com/GhostlyDark/MM-Reloaded-2S2H
 
-For example, to use HD pack (alternatively, can also use GitHub release assets):
+For example, to use HD pack:
 cd ~/.local/share/2ship/mods/
 ftp https://evilgames.eu/files/texture-packs/mm-reloaded-v11.0.0-2s2h-o2r-hd.7z
 7z x mm-reloaded-v11.0.0-2s2h-o2r-hd.7z

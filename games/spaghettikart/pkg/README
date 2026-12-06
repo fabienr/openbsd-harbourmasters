@@ -1,10 +1,10 @@
 To run spaghettikart you have to provide game assets, a ROM in z64 format.
 
-There are some links that could help in this regard.
 https://github.com/HarbourMasters/SpaghettiKart
 https://github.com/sanni/cartreader
 
 spaghettikart opens a dialog to let you choose the ROM in z64 format.
+It writes mk64.o2r to ~/.local/share/spaghettify, or to $XDG_DATA_HOME/*.
 Depending on your desktop environment, install one of the dialog helper:
 
 doas pkg_add zenity # dialogs for GNOME
@@ -24,6 +24,6 @@ https://evilgames.eu/texture-packs.htm
 Pre-made .o2r are directly compatible with SpaghettiKart and are built from:
 https://github.com/GhostlyDark/MK64-Reloaded-SK
 
-For example, to use HD pack (alternatively, can also use GitHub release assets):
+For example, to use HD pack:
 cd ~/.local/share/spaghettify/mods/
 ftp https://evilgames.eu/files/texture-packs/mk64-reloaded-v2025.12.20-sk-hd.o2r

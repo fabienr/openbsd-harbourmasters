@@ -1,11 +1,11 @@
 To run shipwright you have to provide game assets, a ROM in z64 format.
 
-There are some links that could help in this regard.
 https://github.com/HarbourMasters/Shipwright/
 https://www.shipofharkinian.com/setup-guide/dump-guide
 https://github.com/sanni/cartreader
 
 shipwright opens a dialog to let you choose the ROM in z64 format.
+It writes oot.o2r to ~/.local/share/soh, or to $XDG_DATA_HOME/*.
 Depending on your desktop environment, install one of the dialog helper:
 
 doas pkg_add zenity # dialogs for GNOME
@@ -17,7 +17,7 @@ https://evilgames.eu/texture-packs.htm
 Pre-made .o2r are directly compatible with shipwright and are built from:
 https://github.com/GhostlyDark/OoT-Reloaded-SoH
 
-For example, to use HD pack (alternatively, can also use GitHub release assets):
+For example, to use HD pack:
 cd ~/.local/share/soh/mods/
 ftp https://evilgames.eu/files/texture-packs/oot-reloaded-v11.0.0-soh-o2r-hd.7z
 7z x oot-reloaded-v11.0.0-soh-o2r-hd.7z
