@@ -2,7 +2,7 @@ COMMENT =	game PC port of The Legend of Zelda: Majora's Mask
 
 V =		5.0.1
 PKGNAME=	twoshiptwoharkinian-${V}
-DIST_TUPLE =	github HarbourMasters 2ship2harkinian ${V} .
+DIST_TUPLE =	github 2ship2harkinian 2ship2harkinian ${V} .
 
 # install location
 INSTALL_PREFIX=	share/2ship2harkinian
